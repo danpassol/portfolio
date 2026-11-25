@@ -2,6 +2,7 @@
 import Layout from '~/layouts/Layout.astro';
 import ProjectCard from '~/components/blog/ProjectCard.astro';
 import { getCollection } from 'astro:content';
+import { pickLatest } from '~/lib/entries';
 import { languages, defaultLang } from '~/i18n/ui';
 import { useTranslations } from '~/i18n/utils';
 
@@ -13,21 +14,7 @@ const { lang } = Astro.params;
 const t = useTranslations(lang);
 const fallbackLang = Object.keys(languages).find(l => l !== lang) || defaultLang;
 
-const allProjects = (await getCollection('portfolio')).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-);
-
-const nativeProjects = allProjects
-  .filter(p => p.id.startsWith(`${lang}/`))
-  .map(p => ({ project: p, unavailable: false, projectLang: lang }));
-
-const fallbackProjects = allProjects
-  .filter(p => p.id.startsWith(`${fallbackLang}/`))
-  .map(p => ({ project: p, unavailable: true, projectLang: fallbackLang }));
-
-const projects = [...nativeProjects, ...fallbackProjects].sort(
-  (a, b) => b.project.data.pubDate.valueOf() - a.project.data.pubDate.valueOf()
-);
+const projects = pickLatest(await getCollection('portfolio'), lang, fallbackLang);
 ---
 
 <Layout siteTitle={t['portfolio.sitetitle']} description={(t as any)['portfolio.hero.subtitle']}>
@@ -40,19 +27,16 @@ const projects = [...nativeProjects, ...fallbackProjects].sort(
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-      {projects.map(({ project, unavailable, projectLang }) => {
-        const slugWithoutLang = project.id.split('/').slice(1).join('/').replace(/\.[^/.]+$/, "");
-        return (
+      {projects.map(({ entry: project, unavailable, lang: projectLang, slug }) => (
           <ProjectCard
             title={project.data.title}
             description={project.data.description}
             image={project.data.heroImage}
             tags={project.data.tags}
-            slug={`${projectLang}/projects/${slugWithoutLang}`}
+            slug={`${projectLang}/projects/${slug}`}
             unavailable={unavailable}
           />
-        );
-      })}
+      ))}
     </div>
   </div>
 </Layout>
