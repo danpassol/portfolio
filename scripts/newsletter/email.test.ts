@@ -15,7 +15,7 @@ test('asunto, edición, url, variables de Resend y acento', () => {
   assert.ok(html.includes('https://dpastor.eu/es/blog/mi-post/'));
   assert.ok(html.includes('{{{RESEND_UNSUBSCRIBE_URL}}}'));
   assert.ok(html.includes('{{{contact.first_name|de nuevo}}}'));
-  assert.ok(html.includes('#3a5bd9'));
+  assert.ok(html.includes('#7759F1'));
   assert.ok(html.includes('Lectura de 3 minutos'));
   assert.ok(html.includes('OTROS POSTS'));
   assert.ok(html.includes('https://dpastor.eu/es/blog/otro/'));
