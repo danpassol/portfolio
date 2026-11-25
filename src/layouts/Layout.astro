@@ -56,25 +56,10 @@ const dir = isRtl(lang) ? 'rtl' : 'ltr';
         />
         <Schema item={{
             "@context": "https://schema.org",
-            "@type": "Organization",
-            "name": brandName,
-            "url": Astro.site,
-            "logo": new URL(siteConfig.logo.srcDark, Astro.site).toString(),
-            "sameAs": [
-                ACTION_LINKS.social?.github,
-                ACTION_LINKS.social?.linkedin,
-            ].filter(Boolean)
-        }} />
-        <Schema item={{
-            "@context": "https://schema.org",
             "@type": "Person",
             "name": "Daniel Pastor Soler",
             "url": Astro.site,
-            "jobTitle": "Freelance Sysadmin, DevOps Engineer & IT Security Consultant",
-            "worksFor": {
-                "@type": "Organization",
-                "name": "dpastor.eu"
-            },
+            "jobTitle": "Sysadmin, DevOps & Security",
             "address": {
                 "@type": "PostalAddress",
                 "addressCountry": "ES",
