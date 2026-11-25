@@ -78,7 +78,7 @@ const primaryHref = ACTION_LINKS.primary.href.startsWith('/docs')
           />
         )
       )}
-      <span class="md:hidden lg:inline font-display">{t['brand.name'] || siteConfig.name}</span>
+      <span class="hidden sm:inline md:hidden lg:inline font-display">{t['brand.name'] || siteConfig.name}</span>
     </a>
     <div class="flex-1 flex justify-center mx-4 lg:mx-8">
       <DesktopNav client:load links={links} currentPath={Astro.url.pathname} />
