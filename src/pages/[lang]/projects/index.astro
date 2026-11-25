@@ -18,15 +18,15 @@ const projects = pickLatest(await getCollection('portfolio'), lang, fallbackLang
 ---
 
 <Layout siteTitle={t['portfolio.sitetitle']} description={(t as any)['portfolio.hero.subtitle']}>
-  <div class="max-w-7xl mx-auto px-6 pt-32 pb-12">
+  <div class="max-w-5xl mx-auto px-6 pt-32 pb-16">
     <div class="mb-16">
-      <h1 class="text-4xl md:text-6xl font-display font-bold mb-6" set:html={(t as any)['portfolio.hero.title']}></h1>
-      <p class="text-xl text-muted-foreground max-w-2xl">
+      <h1 class="text-4xl md:text-6xl font-display font-medium tracking-tight mb-4" set:html={(t as any)['portfolio.hero.title']}></h1>
+      <p class="text-lg text-muted-foreground max-w-2xl">
         {(t as any)['portfolio.hero.subtitle']}
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       {projects.map(({ entry: project, unavailable, lang: projectLang, slug }) => (
           <ProjectCard
             title={project.data.title}

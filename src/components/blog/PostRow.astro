@@ -1,0 +1,19 @@
+---
+interface Props {
+  title: string;
+  href: string;
+  pubDate: Date;
+  lang: string;
+  unavailable?: boolean;
+}
+const { title, href, pubDate, lang, unavailable = false } = Astro.props;
+---
+
+<li class="border-t border-[var(--line)]">
+  <a href={href} class={`group flex items-baseline justify-between gap-6 py-3 ${unavailable ? 'opacity-70' : ''}`}>
+    <span class="font-display text-lg tracking-tight group-hover:text-[var(--accent)]">{title}</span>
+    <time datetime={pubDate.toISOString()} class="shrink-0 font-mono text-xs text-muted-foreground">
+      {pubDate.toLocaleDateString(lang, { month: 'short', year: 'numeric' })}
+    </time>
+  </a>
+</li>

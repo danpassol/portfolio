@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import { pickLatest } from '~/lib/entries';
+import PostRow from '~/components/blog/PostRow.astro';
 import { defaultLang, languages } from '~/i18n/ui';
 import { useTranslations } from '~/i18n/utils';
 
@@ -33,14 +34,7 @@ const posts = pickLatest(allPosts, lang, fallbackLang, count);
     </div>
     <ul class="m-0 list-none p-0">
       {posts.map(({ entry: post, unavailable, lang: postLang, slug }) => (
-        <li class="border-t border-[var(--line)]">
-          <a href={`/${postLang}/blog/${slug}`} class={`group flex items-baseline justify-between gap-6 py-3 ${unavailable ? 'opacity-70' : ''}`}>
-            <span class="font-display text-lg tracking-tight group-hover:text-[var(--accent)]">{post.data.title}</span>
-            <time datetime={post.data.pubDate.toISOString()} class="shrink-0 font-mono text-xs text-muted-foreground">
-              {post.data.pubDate.toLocaleDateString(lang, { month: 'short', year: 'numeric' })}
-            </time>
-          </a>
-        </li>
+        <PostRow title={post.data.title} href={`/${postLang}/blog/${slug}`} pubDate={post.data.pubDate} lang={lang} unavailable={unavailable} />
       ))}
     </ul>
   </section>

@@ -1,20 +1,13 @@
 ---
 import Layout from '~/layouts/Layout.astro';
-import ContentSection from '~/components/sections/ContentSection.astro';
-import FeaturesList from '~/components/sections/FeaturesList.astro';
-import FeatureItem from '~/components/ui/FeatureItem.astro';
 import PageHeader from '~/components/layout/PageHeader.astro';
-import { Zap, Shield, Smartphone, Globe, Code, Layers } from 'lucide-react';
 import { languages } from '~/i18n/ui';
 import { useTranslations } from '~/i18n/utils';
-import storyImage from '~/assets/blog/interstellar-story.png';
 
 import Timeline from '~/components/sections/Timeline.astro';
-import Section from '~/components/layout/Section.astro';
+import TechStack from '~/components/sections/TechStack.astro';
 import Container from '~/components/ui/Container.astro';
 import Heading from '~/components/ui/Heading.astro';
-import Text from '~/components/ui/Text.astro';
-import CTA from '~/components/sections/CTA.astro';
 
 export async function getStaticPaths() {
   return Object.keys(languages).map((lang) => ({ params: { lang } }));
@@ -34,53 +27,20 @@ const timelineItems = [
 <Layout siteTitle={t['about.sitetitle']} description={String(t['about.mission'])}>
 <PageHeader title={t['about.title']} description={t['about.mission']} />
 
-  <ContentSection
-    title={t['about.story.title']}
-    image={storyImage}
-    imageAlt="Endurance spaceship approaching a wormhole"
-  >
-    <Text>{t['about.story.p1']}</Text>
-    <Text>{t['about.story.p2']}</Text>
-    <Text>{t['about.story.p3']}</Text>
-  </ContentSection>
+  <section class="max-w-3xl mx-auto px-6 space-y-4 text-lg leading-relaxed text-muted-foreground">
+    <p>{t['about.story.p1']}</p>
+    <p>{t['about.story.p2']}</p>
+    <p>{t['about.story.p3']}</p>
+    <p class="text-foreground">{t['about.remote']}</p>
+  </section>
 
-  <Container class="py-24">
-    <Heading level={2} class="text-center mb-12">{t['about.timeline.title']}</Heading>
+  <Container class="py-20 max-w-3xl">
+    <Heading level={2} class="mb-10">{t['about.timeline.title']}</Heading>
     <Timeline items={timelineItems} />
   </Container>
 
-  <Section>
-      <Container>
-          <div class="mb-24">
-             <Heading level={2} class="text-center mb-12">{t['about.why.title']}</Heading>
-             <FeaturesList>
-                <FeatureItem title={t['about.feat.fast']} description={t['about.feat.fast.desc']}>
-                    <Zap slot="icon" className="w-6 h-6" />
-                </FeatureItem>
-                <FeatureItem title={t['about.feat.secure']} description={t['about.feat.secure.desc']}>
-                    <Shield slot="icon" className="w-6 h-6" />
-                </FeatureItem>
-                <FeatureItem title={t['about.feat.responsive']} description={t['about.feat.responsive.desc']}>
-                    <Smartphone slot="icon" className="w-6 h-6" />
-                </FeatureItem>
-                <FeatureItem title={t['about.feat.seo']} description={t['about.feat.seo.desc']}>
-                    <Globe slot="icon" className="w-6 h-6" />
-                </FeatureItem>
-                <FeatureItem title={t['about.feat.dev']} description={t['about.feat.dev.desc']}>
-                    <Code slot="icon" className="w-6 h-6" />
-                </FeatureItem>
-                <FeatureItem title={t['about.feat.comp']} description={t['about.feat.comp.desc']}>
-                    <Layers slot="icon" className="w-6 h-6" />
-                </FeatureItem>
-             </FeaturesList>
-          </div>
-      </Container>
-      <CTA 
-        title={t['cta.readyToLaunch']}
-        description={t['cta.description']}
-        primaryBtn={{ text: t['cta.primary'], href: `/${lang}/contact` }}
-        secondaryBtn={{ text: t['cta.secondary'], href: `/${lang}/projects` }}
-        disclaimer={t['cta.disclaimer']}
-      />
-    </Section>
+  <section id="tech-stack" class="max-w-5xl mx-auto px-6 pb-24">
+    <Heading level={2} class="mb-8">{t['techstack.title']}</Heading>
+    <TechStack t={t} />
+  </section>
 </Layout>

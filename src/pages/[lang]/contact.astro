@@ -2,7 +2,7 @@
 import Layout from '~/layouts/Layout.astro';
 import { siteConfig } from '~/site.config';
 import ContactForm from '~/components/islands/ContactForm.jsx';
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import PageHeader from '~/components/layout/PageHeader.astro';
 import Container from '~/components/ui/Container.astro';
 import Grid from '~/components/ui/Grid.astro';
@@ -23,28 +23,23 @@ const t = useTranslations(lang);
       description={t['contact.desc']}
   />
 
-  <Container as="section" class="pb-24">
+  <Container as="section" class="pb-24 max-w-5xl">
       <Grid cols={2} class="gap-12">
           <!-- Contact Info -->
           <div class="space-y-8">
-              <h2 class="text-2xl font-bold mb-6">{t['contact.info.title']}</h2>
+              <h2 class="text-xl font-medium mb-6">{t['contact.info.title']}</h2>
               
               <div class="flex items-start gap-4">
-                  <div class="p-3 rounded-lg bg-primary/10 text-primary">
+                  <div class="p-3 rounded-lg border border-[var(--line)] text-[var(--accent)]">
                       <Mail className="w-6 h-6" />
                   </div>
                   <div>
                       <h3 class="font-bold mb-1">{t['contact.email']}</h3>
-                      <p class="text-muted-foreground">{siteConfig.contact.email.other}</p>
+                      <a href={`mailto:${siteConfig.contact.email.other}`} class="text-muted-foreground hover:text-[var(--accent)]">{siteConfig.contact.email.other}</a>
 
                   </div>
               </div>
-              
-              <div class="p-6 rounded-2xl bg-linear-to-br from-primary/20 to-purple-500/20 border border-primary/20 mt-8">
-                  <h3 class="font-bold mb-2">{t['contact.enterprise.title']}</h3>
-                  <p class="text-sm text-muted-foreground mb-4">{t['contact.enterprise.desc']}</p>
-                  <a href="mailto:hola@dpastor.eu?subject=Consulta%20Enterprise" class="text-sm font-medium text-primary hover:underline">{t['contact.enterprise.btn']} &rarr;</a>
-              </div>
+              <p class="text-sm text-muted-foreground">{t['about.remote']}</p>
           </div>
 
           <!-- Contact Form -->
