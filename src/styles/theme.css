@@ -16,7 +16,7 @@
   --surface-border: #e6e3d6;
   --surface-border-hover: color-mix(in srgb, var(--accent) 35%, #e6e3d6);
 
-  --header-bg: rgba(251, 250, 242, 0.85);
+  --header-bg: rgba(251, 250, 242, 0.92);
   --header-border: #e6e3d6;
   --footer-bg: rgba(251, 250, 242, 0.85);
   --footer-border: #e6e3d6;
@@ -41,7 +41,7 @@
   --surface-border: #1c2232;
   --surface-border-hover: color-mix(in srgb, var(--accent) 35%, #1c2232);
 
-  --header-bg: rgba(7, 10, 18, 0.85);
+  --header-bg: rgba(7, 10, 18, 0.92);
   --header-border: #1c2232;
   --footer-bg: rgba(7, 10, 18, 0.85);
   --footer-border: #1c2232;
@@ -58,6 +58,8 @@ body {
 .site-header {
   background: var(--header-bg);
   border-bottom: 1px solid var(--header-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   transition: background 0.3s, border-color 0.3s;
 }
 
@@ -66,3 +68,16 @@ body {
   border-top: 1px solid var(--footer-border);
   transition: background 0.3s, border-color 0.3s;
 }
+
+/* Header over the night-sky hero (toggled by Header.astro) */
+.site-header.over-hero {
+  background: transparent;
+  border-bottom-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.site-header.over-hero,
+.site-header.over-hero a,
+.site-header.over-hero button { color: #eef2ff; }
+.site-header.over-hero .logo-light { display: none; }
+.site-header.over-hero .logo-dark { display: block; }

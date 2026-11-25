@@ -45,7 +45,7 @@ const primaryHref = ACTION_LINKS.primary.href.startsWith('/docs')
   : `/${lang}${ACTION_LINKS.primary.href.startsWith('/') ? '' : '/'}${ACTION_LINKS.primary.href}`.replace(/\/$/, '');
 ---
 
-<header class="w-full transition-all duration-300 border-b border-foreground/10 bg-background/80 backdrop-blur-md">
+<header id="site-header" class="site-header w-full">
   <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
     <a href={`/${lang}`} class="flex items-center gap-3 text-xl font-bold tracking-tight group">
       {siteConfig.logo && (
@@ -56,14 +56,14 @@ const primaryHref = ACTION_LINKS.primary.href.startsWith('/docs')
               alt={siteConfig.logo.alt} 
               width="32"
               height="32"
-              class="h-8 w-auto group-hover:rotate-6 transition-transform duration-300 dark:hidden block"
+              class="logo-light h-8 w-auto dark:hidden block"
             />
             <img 
               src={siteConfig.logo.srcDark || siteConfig.logo.src} 
               alt={siteConfig.logo.alt} 
               width="32"
               height="32"
-              class="h-8 w-auto group-hover:rotate-6 transition-transform duration-300 hidden dark:block"
+              class="logo-dark h-8 w-auto hidden dark:block"
             />
           </>
         ) : (
@@ -111,16 +111,9 @@ const primaryHref = ACTION_LINKS.primary.href.startsWith('/docs')
       
       <a 
         href='https://clientes.dpastor.eu'
-        class="hidden md:block px-4 py-2 text-sm font-medium text-foreground rounded-full transition-all border border-primary/20 bg-primary/5 hover:border-primary/45 hover:bg-primary/10"
+        class="hidden md:block text-xs font-mono text-muted-foreground hover:text-foreground transition-colors"
       >
         {t['hero.clients'] || 'acceso clientes'}
-      </a>
-      
-      <a 
-        href={primaryHref}
-        class="hidden md:block px-4 py-2 text-sm font-medium bg-primary text-primary-foreground rounded-full hover:bg-primary/90 transition-all shadow-sm hover:shadow-md hover:shadow-primary/20"
-      >
-        {t['hero.getStarted'] || ACTION_LINKS.primary.label}
       </a>
       
       <div class="md:hidden">
@@ -139,3 +132,18 @@ const primaryHref = ACTION_LINKS.primary.href.startsWith('/docs')
     </div>
   </div>
 </header>
+
+<script>
+  // Transparent header with light text while it sits over the night-sky hero.
+  function watchHero() {
+    const header = document.getElementById('site-header');
+    const hero = document.getElementById('hero-night');
+    header?.classList.toggle('over-hero', !!hero);
+    if (!header || !hero) return;
+    new IntersectionObserver(([e]) => header.classList.toggle('over-hero', e.isIntersecting), {
+      rootMargin: `-${header.offsetHeight}px 0px 0px 0px`,
+    }).observe(hero);
+  }
+  watchHero();
+  document.addEventListener('astro:page-load', watchHero);
+</script>
