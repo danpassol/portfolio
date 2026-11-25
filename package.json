@@ -16,7 +16,8 @@
     "preview": "astro preview",
     "deploy": "npm run build:cloudflare && wrangler deploy",
     "preview:worker": "wrangler dev",
-    "astro": "astro"
+    "astro": "astro",
+    "test": "node --test scripts/"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.6",

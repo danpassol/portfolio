@@ -1,4 +1,4 @@
-const PRIMARY = '#4a8fe8';
+import { ACCENT as PRIMARY } from './brand.ts';
 
 function formatDate(lang: string): string {
   return new Date().toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-US', {

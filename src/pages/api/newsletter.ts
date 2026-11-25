@@ -27,6 +27,10 @@ export const POST: APIRoute = async ({ request, locals }) => {
       (locals as any)?.runtime?.env?.RESEND_API_KEY ||
       import.meta.env.RESEND_API_KEY;
 
+    const segmentId =
+      (locals as any)?.runtime?.env?.RESEND_SEGMENT_ID ||
+      import.meta.env?.RESEND_SEGMENT_ID;
+
     if (!apiKey) {
       console.error('RESEND_API_KEY not set');
       return new Response(JSON.stringify({ error: 'server_config' }), {
@@ -51,14 +55,29 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
     // 200/201 éxito; 409 contacto ya existe → también éxito
     if (res.ok || res.status === 409) {
-      return new Response(JSON.stringify({ success: true }), {
-        status: 200,
-        headers: { 'Content-Type': 'application/json' },
-      });
+      // Sin segmento configurado el contacto se guarda igual; no se rompe el formulario.
+      if (!segmentId) {
+        console.error('RESEND_SEGMENT_ID not set: contacto sin añadir al segmento');
+        return new Response(JSON.stringify({ success: true }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
+      // Los broadcasts van al segmento «General»; repetir la petición es inocuo.
+      const seg = await fetch(
+        `https://api.resend.com/contacts/${encodeURIComponent(email)}/segments/${segmentId}`,
+        { method: 'POST', headers: { Authorization: `Bearer ${apiKey}` } },
+      );
+      if (seg.ok || seg.status === 409) {
+        return new Response(JSON.stringify({ success: true }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
+      console.error('Resend segment error:', seg.status, await seg.text());
+    } else {
+      console.error('Resend contacts error:', res.status, await res.text());
     }
-
-    const errorBody = await res.text();
-    console.error('Resend contacts error:', res.status, errorBody);
 
     return new Response(JSON.stringify({ error: 'resend_error' }), {
       status: 500,
