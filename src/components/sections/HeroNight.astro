@@ -1,0 +1,56 @@
+---
+import NightSky from '~/components/islands/night/NightSky';
+
+interface Props {
+  name: string;
+  role: string;
+}
+
+const { name, role } = Astro.props;
+---
+
+<section id="hero-night" class="hero-night relative overflow-hidden text-[#eef2ff]">
+  <NightSky client:only="react" />
+  <div class="hero-fade" aria-hidden="true"></div>
+  <h1 class="absolute left-6 md:left-10 bottom-20 z-10 m-0 font-display font-medium leading-[.95] tracking-[-.04em]">
+    <span class="block text-[clamp(2.8rem,8vw,5.5rem)]" aria-label={name}>
+      {[...name].map((c, i) => (
+        <span class="ch" aria-hidden="true" style={`animation-delay:${300 + i * 55}ms`}>{c === ' ' ? ' ' : c}</span>
+      ))}
+    </span>
+    <span class="role block mt-3 text-[clamp(1.1rem,2.4vw,1.6rem)] tracking-[-.02em]">{role}</span>
+  </h1>
+</section>
+
+<style>
+  /* Static sky: shown before JS, without WebGL, and behind the canvas */
+  .hero-night {
+    height: min(78vh, 720px);
+    min-height: 420px;
+    background:
+      radial-gradient(1px 1px at 20% 30%, #fff8 50%, transparent),
+      radial-gradient(1px 1px at 65% 18%, #fff8 50%, transparent),
+      radial-gradient(1.5px 1.5px at 80% 40%, #fffa 50%, transparent),
+      radial-gradient(1px 1px at 40% 12%, #fff6 50%, transparent),
+      radial-gradient(1px 1px at 52% 46%, #fff6 50%, transparent),
+      radial-gradient(60px 60px at 20% 22%, #f6c94555, transparent),
+      linear-gradient(#030712, #0a1532);
+  }
+  .hero-fade {
+    position: absolute; inset: auto 0 0 0; height: 70px; z-index: 1;
+    background: linear-gradient(transparent, var(--background));
+    pointer-events: none;
+  }
+  h1 { text-shadow: 0 2px 20px rgba(0, 0, 0, .6); }
+  .role { color: #b6c3e6; }
+  .ch {
+    display: inline-block; opacity: 0; transform: translateY(14px); filter: blur(4px);
+    animation: up .7s cubic-bezier(.2, .7, .2, 1) forwards;
+  }
+  @keyframes up { to { opacity: 1; transform: none; filter: none; } }
+  .hero-night :global(.win) { animation: flick 4s ease-in-out infinite; }
+  @keyframes flick { 50% { opacity: .45; } }
+  @media (prefers-reduced-motion: reduce) {
+    .ch, .hero-night :global(.win) { animation: none; opacity: 1; transform: none; filter: none; }
+  }
+</style>

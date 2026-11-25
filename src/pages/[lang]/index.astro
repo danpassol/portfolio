@@ -7,7 +7,7 @@ import grafanaDash from '~/assets/grafana-dashboard.png'
 import haCluster from '~/assets/ha-cluster.png'
 import Layout from '~/layouts/Layout.astro';
 import Schema from '~/components/layout/Schema.astro';
-import Hero from '~/components/sections/Hero.astro';
+import HeroNight from '~/components/sections/HeroNight.astro';
 import Section from '~/components/layout/Section.astro';
 // posts execution moved to LatestPosts component
 import LatestPosts from '~/components/sections/LatestPosts.astro';
@@ -66,14 +66,7 @@ const t = useTranslations(lang);
             }
         }} />
 	
-    <Hero 
-        title={t['hero.title']}
-        highlight={t['hero.highlight']}
-        description1={t['hero.subtitle1']}
-        description2={t['hero.subtitle2']}
-        primaryCta={{ text: t['hero.getStarted'], href: `/${lang}/contact` }}
-        secondaryCta={{ text: t['hero.learnMore'], href: `/${lang}/about` }}
-    />
+    <HeroNight name="Dani Pastor" role={lang === 'en' ? 'Systems, DevOps & security.' : 'Sistemas, DevOps y seguridad.'} />
     
 
     <Section class="py-0 overflow-visible">
