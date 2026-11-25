@@ -112,7 +112,7 @@ export default function Search({ placeholder = "Search...", devModalLabels, lang
 
       <AnimatePresence>
         {open && (
-          <div className="fixed inset-0 z-100 flex items-start justify-center p-4 sm:p-6 md:p-20">
+          <div className="header-panel fixed inset-0 z-100 flex items-start justify-center p-4 sm:p-6 md:p-20">
             <motion.div 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}

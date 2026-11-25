@@ -77,8 +77,8 @@ body {
   -webkit-backdrop-filter: none;
 }
 .site-header.over-hero,
-.site-header.over-hero :is(a, button):not([role="dialog"] *) { color: #eef2ff; }
-/* the mobile menu panel lives inside the header but sits on the page background */
-.site-header.over-hero [role="dialog"] { color: var(--foreground); }
+.site-header.over-hero :is(a, button):not(.header-panel *) { color: #eef2ff; }
+/* menus/panels open inside the header but sit on the page background */
+.site-header.over-hero .header-panel { color: var(--foreground); }
 .site-header.over-hero .logo-light { display: none; }
 .site-header.over-hero .logo-dark { display: block; }

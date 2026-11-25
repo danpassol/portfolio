@@ -1,0 +1,18 @@
+---
+// Scroll-driven fade-in, CSS only: content is visible without JS, with reduced motion,
+// and in browsers without animation-timeline (they simply skip the effect).
+---
+<div class="reveal"><slot /></div>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .reveal {
+        animation: reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 70%;
+      }
+    }
+  }
+  @keyframes reveal { from { opacity: 0; transform: translateY(16px); } }
+</style>

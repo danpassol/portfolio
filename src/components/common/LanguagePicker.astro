@@ -24,7 +24,7 @@ const showPicker = displayLanguages.length > 1;
         <Globe className="w-4 h-4" />
         <span class="uppercase">{lang}</span>
     </button>
-    <div id="language-menu" class="absolute right-0 top-full mt-2 w-32 bg-background border border-border rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+    <div id="language-menu" class="header-panel absolute right-0 top-full mt-2 w-32 bg-background border border-border rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
         <ul class="py-1">
             {displayLanguages.map(([label, name]) => (
                 <li>

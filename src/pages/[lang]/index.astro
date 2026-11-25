@@ -7,7 +7,7 @@ import HeroNight from '~/components/sections/HeroNight.astro';
 import LatestPosts from '~/components/sections/LatestPosts.astro';
 import ProjectCard from '~/components/blog/ProjectCard.astro';
 import LogoLoop from '~/components/ui/LogoLoop.astro';
-import Reveal from '~/components/islands/Reveal';
+import Reveal from '~/components/ui/Reveal.astro';
 import { pickLatest } from '~/lib/entries';
 import { stack } from '~/data/stack';
 
@@ -25,7 +25,7 @@ const projects = pickLatest(await getCollection('portfolio'), lang, otherLang, 4
   <HeroNight name={t['home.name']} role={t['home.role']} />
 
   <div class="mx-auto max-w-5xl px-6">
-    <Reveal client:visible>
+    <Reveal>
       <section class="grid gap-6 border-b border-[var(--line)] py-12 leading-relaxed text-muted-foreground md:grid-cols-2 md:gap-10">
         <p><b class="font-medium text-foreground">{t['home.who.title']}</b> {t['home.who.body']}</p>
         <p><b class="font-medium text-foreground">{t['home.what.title']}</b> {t['home.what.body']}</p>

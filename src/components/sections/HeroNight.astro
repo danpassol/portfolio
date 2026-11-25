@@ -13,9 +13,10 @@ const { name, role } = Astro.props;
   <NightSky client:only="react" />
   <div class="hero-fade" aria-hidden="true"></div>
   <h1 class="absolute left-6 md:left-10 bottom-20 z-10 m-0 font-display font-medium leading-[.95] tracking-[-.04em]">
-    <span class="block text-[clamp(2.8rem,8vw,5.5rem)]" aria-label={name}>
+    <span class="sr-only">{name}</span>
+    <span class="block text-[clamp(2.8rem,8vw,5.5rem)]" aria-hidden="true">
       {[...name].map((c, i) => (
-        <span class="ch" aria-hidden="true" style={`animation-delay:${300 + i * 55}ms`}>{c === ' ' ? ' ' : c}</span>
+        <span class="ch" style={`animation-delay:${300 + i * 55}ms`}>{c === ' ' ? ' ' : c}</span>
       ))}
     </span>
     <span class="role block mt-3 text-[clamp(1.1rem,2.4vw,1.6rem)] tracking-[-.02em]">{role}</span>
