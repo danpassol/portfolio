@@ -27,3 +27,8 @@ We use a custom Obsidian bases view to give you a bird's-eye view of your conten
 ### Video walkthrough
 
 ![Vault CMS setup walkthrough](https://www.youtube.com/watch?v=MnXoikTajfI)
+
+## Newsletter
+
+- Rellena `newsletter` en el frontmatter con el resumen que quieres que reciban los suscriptores. Al hacer push, el post se les envía **una sola vez**, en cuanto la página está publicada.
+- Si lo dejas vacío (`newsletter: ""`), no se envía nada.
