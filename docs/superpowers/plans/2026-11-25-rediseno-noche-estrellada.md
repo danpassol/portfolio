@@ -27,7 +27,7 @@
 - **Tono:** personal, sin venta. Prohibido "propuesta", "presupuesto", "24 h", "sin compromiso", "clientes".
 - **Datos de la bio:** solo los de `about.timeline.*` (SMR, ASIR en el CIPFP Mislata, consultoría independiente y máster en ciberseguridad "próximamente"). No inventar.
 - **`prefers-reduced-motion: reduce`:** cada animación nueva tiene una versión estática.
-- **`npx astro check`:** el punto de partida tiene **5 errores ya existentes** (ChangelogItem:21, privacy:5, terms:5, 404:14, projects/index:33). Ninguna tarea añade errores nuevos.
+- **`npx astro check`:** el punto de partida es **0 errores** (arreglados en el commit `fix: títulos de página`). Cada tarea lo mantiene en 0.
 - **Puerta de cada tarea:** `npm run build` termina sin errores.
 
 ## Puntos de atención en la revisión
@@ -62,7 +62,7 @@
   - Ejecutar: `npm run build`
   - Esperado: termina sin errores.
   - Ejecutar: `npx astro check | tail -4`
-  - Esperado: 5 errores, como al principio.
+  - Esperado: 0 errores.
 - [ ] **Paso 6:** hacer commit con el mensaje `style: tokens crema/noche, nuevas fuentes y fuera StarField`.
 
 ### Tarea 2: Elegir entradas por idioma (helper compartido)
@@ -281,14 +281,14 @@
 
 **Archivos:**
 - Borrar: los componentes de plantilla que nadie importe.
-  - Candidatos: BentoGrid, BentoItem, FeaturesList, FeatureItem, FAQ, CTA, PricingPlan, PricingTable, ComparisonTable, Testimonials, Testimonial, TeamSection, TeamMember, Stats, StatItem, LogoCloud, AnnouncementBanner, DeveloperExperience y BlogCard.
+  - Candidatos: BentoGrid, BentoItem, FeaturesList, FeatureItem, FAQ, CTA, PricingPlan, PricingTable, ComparisonTable, Testimonials, Testimonial, TeamSection, TeamMember, Stats, StatItem, LogoCloud, AnnouncementBanner, DeveloperExperience y BlogCard. (ChangelogItem ya se borró.)
   - Se borra cada uno solo si `grep -rn "<Nombre>" src` no devuelve nada.
 - Borrar las imágenes `src/assets/bento-code.jpg`, `ha-cluster.png` y `grafana-dashboard.png` si nadie las importa.
   - Antes de borrarlas, preguntar a Dani si `ha-cluster.png` y `grafana-dashboard.png` son capturas suyas, porque la spec dice que se pueden reutilizar en un proyecto.
 
 - [ ] **Paso 1:** borrar los componentes sin uso, uno por uno, comprobando con grep.
 - [ ] **Paso 2:** ejecutar `node --test src/lib/*.test.ts src/components/islands/night/*.test.ts`. Esperado: 8 pass.
-- [ ] **Paso 3:** `npm run build` termina sin errores. `npx astro check | tail -4` da como máximo 5 errores; si algún archivo con error ya no existe, serán menos.
+- [ ] **Paso 3:** `npm run build` termina sin errores. `npx astro check | tail -4` da 0 errores.
 - [ ] **Paso 4:** checklist manual con `npm run dev`:
   - 375 px sin scroll horizontal;
   - en táctil no hay efecto de puntero y el scroll no se bloquea;
