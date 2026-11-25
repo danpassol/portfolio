@@ -42,9 +42,9 @@ test('si falla añadir al segmento, devuelve error', async () => {
   assert.deepEqual(await res.json(), { error: 'resend_error' });
 });
 
-test('sin RESEND_SEGMENT_ID responde server_config', async () => {
-  mockResend(201, 201);
+test('sin RESEND_SEGMENT_ID se suscribe igual, sin tocar segmentos', async () => {
+  const calls = mockResend(201, 201);
   const res = await call({ RESEND_API_KEY: 'k' });
-  assert.equal(res.status, 500);
-  assert.deepEqual(await res.json(), { error: 'server_config' });
+  assert.equal(res.status, 200);
+  assert.deepEqual(calls, ['https://api.resend.com/contacts']);
 });

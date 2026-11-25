@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadPosts, pendingPosts, otherPosts, broadcastName, postUrl } from './newsletter/posts.ts';
+import { loadPosts, pendingPosts, otherPosts, broadcastName, postUrl, nextEdition } from './newsletter/posts.ts';
 import { getNewsletterEmail } from '../src/lib/emails/newsletter.ts';
 
 const API = 'https://api.resend.com';
@@ -62,7 +62,7 @@ async function main() {
     return;
   }
 
-  let edition = [...sent].filter((n) => n.startsWith('newsletter:')).length + 1;
+  let edition = nextEdition(sent);
   for (const post of pending) {
     const url = postUrl(post);
     console.log(`Esperando a que ${url} esté publicada…`);

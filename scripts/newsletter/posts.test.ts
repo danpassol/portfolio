@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {
-  loadPosts, broadcastName, postUrl, pendingPosts, otherPosts, readingMinutes, type Post,
+  loadPosts, broadcastName, postUrl, pendingPosts, otherPosts, readingMinutes, nextEdition, type Post,
 } from './posts.ts';
 
 function write(root: string, rel: string, fm: string, body = 'uno dos tres') {
@@ -70,4 +70,9 @@ test('readingMinutes', () => {
   assert.equal(readingMinutes(0), 1);
   assert.equal(readingMinutes(200), 1);
   assert.equal(readingMinutes(201), 2);
+});
+
+test('nextEdition cuenta la #001 manual: el primer envío automático es la #2', () => {
+  assert.equal(nextEdition(new Set()), 2);
+  assert.equal(nextEdition(new Set(['newsletter:blog/a', 'otra cosa', 'newsletter:projects/b'])), 4);
 });

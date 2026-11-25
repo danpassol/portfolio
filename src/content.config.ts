@@ -17,7 +17,7 @@ const blogCollection = defineCollection({
         isVideo: z.boolean().optional().default(false),
         noindex: z.boolean().optional().default(false),
         nofollow: z.boolean().optional().default(false),
-        newsletter: z.string().optional(),
+        newsletter: z.string().nullish(),
 	}),
 });
 
@@ -32,7 +32,7 @@ const portfolioCollection = defineCollection({
         link: z.string().optional(),
         noindex: z.boolean().optional().default(false),
         nofollow: z.boolean().optional().default(false),
-        newsletter: z.string().optional(),
+        newsletter: z.string().nullish(),
     }),
 });
 

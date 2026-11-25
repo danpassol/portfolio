@@ -31,8 +31,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
       (locals as any)?.runtime?.env?.RESEND_SEGMENT_ID ||
       import.meta.env?.RESEND_SEGMENT_ID;
 
-    if (!apiKey || !segmentId) {
-      console.error('RESEND_API_KEY or RESEND_SEGMENT_ID not set');
+    if (!apiKey) {
+      console.error('RESEND_API_KEY not set');
       return new Response(JSON.stringify({ error: 'server_config' }), {
         status: 500,
         headers: { 'Content-Type': 'application/json' },
@@ -55,6 +55,14 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
     // 200/201 éxito; 409 contacto ya existe → también éxito
     if (res.ok || res.status === 409) {
+      // Sin segmento configurado el contacto se guarda igual; no se rompe el formulario.
+      if (!segmentId) {
+        console.error('RESEND_SEGMENT_ID not set: contacto sin añadir al segmento');
+        return new Response(JSON.stringify({ success: true }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
       // Los broadcasts van al segmento «General»; repetir la petición es inocuo.
       const seg = await fetch(
         `https://api.resend.com/contacts/${encodeURIComponent(email)}/segments/${segmentId}`,

@@ -54,3 +54,8 @@ export function otherPosts(posts: Post[], current: Post, n = 2): Post[] {
 }
 
 export const readingMinutes = (words: number) => Math.max(1, Math.ceil(words / 200));
+
+// La edición #001 se envió a mano desde Resend (sin nombre `newsletter:*`).
+const MANUAL_EDITIONS = 1;
+export const nextEdition = (sentNames: Set<string>) =>
+  [...sentNames].filter((n) => n.startsWith('newsletter:')).length + MANUAL_EDITIONS + 1;
