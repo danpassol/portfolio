@@ -1,5 +1,6 @@
 ---
 import { clsx } from 'clsx';
+import { stack } from '~/data/stack';
 import { 
   Terminal,
   Container,
@@ -88,73 +89,18 @@ const THEME_COLORS: Record<ThemeKey, any> = {
   }
 };
 
-interface TechItem {
-  id: string;
-  name: string;
-  icon: any;
-  category: 'sistemas' | 'contenedores' | 'automatizacion' | 'virtualizacion' | 'seguridad' | 'monitorizacion' | 'red' | 'aplicaciones';
-  theme: ThemeKey; // Cambiamos 'color' por 'theme'
-}
+const ICONS: Record<string, { icon: any; theme: ThemeKey }> = {
+  linux: { icon: Terminal, theme: 'yellow' },
+  docker: { icon: Container, theme: 'blue' },
+  ansible: { icon: Bot, theme: 'red' },
+  proxmox: { icon: Server, theme: 'orange' },
+  wazuh: { icon: ShieldCheck, theme: 'green' },
+  grafana: { icon: BarChart2, theme: 'orangeDark' },
+  opnsense: { icon: Network, theme: 'cyan' },
+  uptimekuma: { icon: Activity, theme: 'pink' },
+};
 
-// 3. Asignamos la clave del tema a cada item
-const TECH_STACK: TechItem[] = [
-  {
-    id: 'linux',
-    name: 'Linux',
-    icon: Terminal,
-    category: 'sistemas',
-    theme: 'yellow',
-  },
-  {
-    id: 'docker',
-    name: 'Docker / k3s',
-    icon: Container,
-    category: 'contenedores',
-    theme: 'blue',
-  },
-  {
-    id: 'ansible',
-    name: 'Ansible / Terraform',
-    icon: Bot,
-    category: 'automatizacion',
-    theme: 'red',
-  },
-  {
-    id: 'proxmox',
-    name: 'Proxmox / VMware',
-    icon: Server,
-    category: 'virtualizacion',
-    theme: 'orange',
-  },
-  {
-    id: 'wazuh',
-    name: 'Wazuh / Suricata',
-    icon: ShieldCheck,
-    category: 'seguridad',
-    theme: 'green',
-  },
-  {
-    id: 'grafana',
-    name: 'Grafana / Prometheus',
-    icon: BarChart2,
-    category: 'monitorizacion',
-    theme: 'orangeDark',
-  },
-  {
-    id: 'opnsense',
-    name: 'OPNsense',
-    icon: Network,
-    category: 'red',
-    theme: 'cyan',
-  },
-  {
-    id: 'uptimekuma',
-    name: 'Uptime Kuma / ERPNext',
-    icon: Activity,
-    category: 'aplicaciones',
-    theme: 'pink',
-  }
-];
+const TECH_STACK = stack.map(s => ({ ...s, ...ICONS[s.id] }));
 
 const CATEGORY_COLORS = {
   sistemas:       'bg-yellow-600/10 text-yellow-900 dark:text-yellow-300 border-yellow-600/20',

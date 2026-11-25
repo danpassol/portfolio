@@ -40,7 +40,7 @@
 
 ---
 
-### Tarea 1: Tema, fuentes y limpieza del fondo global
+### Task 1: Tema, fuentes y limpieza del fondo global
 
 **Archivos:**
 - Modificar: `src/styles/theme.css` (todo el archivo), `src/styles/global.css:1-40`, `src/layouts/Layout.astro:103-106` (fuentes) y `:152-162` (glow y StarField)
@@ -65,7 +65,7 @@
   - Esperado: 0 errores.
 - [ ] **Paso 6:** hacer commit con el mensaje `style: tokens crema/noche, nuevas fuentes y fuera StarField`.
 
-### Tarea 2: Elegir entradas por idioma (helper compartido)
+### Task 2: Elegir entradas por idioma (helper compartido)
 
 `LatestPosts.astro` y `projects/index.astro` repiten la lógica "nativas primero y relleno con el otro idioma". La unificamos.
 
@@ -97,7 +97,7 @@
 - [ ] **Paso 6:** `npm run build` termina sin errores, y `/es/projects` sigue mostrando 2 proyectos.
 - [ ] **Paso 7:** hacer commit con el mensaje `refactor: pickLatest compartido para posts y proyectos`.
 
-### Tarea 3: Cabecera noche estrellada (`NightSky`)
+### Task 3: Cabecera noche estrellada (`NightSky`)
 
 **Archivos:**
 - Crear:
@@ -152,7 +152,7 @@
     - (e) forzando `HTMLCanvasElement.prototype.getContext = () => null` antes de cargar, se ve el cielo CSS y el título.
 - [ ] **Paso 9:** `npm run build` termina sin errores. Hacer commit con el mensaje `feat: cabecera noche estrellada (shader + siluetas)`.
 
-### Tarea 4: Componentes de React Bits y datos del stack
+### Task 4: Componentes de React Bits y datos del stack
 
 **Decisión del plan:** Split Text y Scroll Reveal de React Bits dependen de GSAP, y añadirlo pesaría unos 70 KB solo para dos efectos.
 - Split Text se hace con CSS (tarea 3).
@@ -185,7 +185,7 @@
 - [ ] **Paso 4:** `npm run build` termina sin errores. `/es/projects` muestra las tarjetas nuevas, con un brillo que sigue al ratón.
 - [ ] **Paso 5:** hacer commit con el mensaje `feat: SpotlightCard, LogoLoop, Reveal y datos de stack`.
 
-### Tarea 5: Nueva portada
+### Task 5: Nueva portada
 
 **Archivos:**
 - Modificar:
@@ -226,7 +226,7 @@
   - Revisión manual de `/es/` y `/en/` en claro y en oscuro.
 - [ ] **Paso 7:** hacer commit con el mensaje `feat: nueva portada (quién soy, proyectos, blog, stack)`.
 
-### Tarea 6: Header y footer
+### Task 6: Header y footer
 
 **Archivos:**
 - Modificar: `src/components/layout/Header.astro`, `src/components/layout/Footer.astro` y `src/components/islands/DesktopNav.tsx` (solo clases)
@@ -246,7 +246,7 @@
   - el menú móvil a 375 px.
 - [ ] **Paso 4:** hacer commit con el mensaje `style: header y footer minimalistas`.
 
-### Tarea 7: Páginas interiores
+### Task 7: Páginas interiores
 
 **Archivos:**
 - Modificar:
@@ -277,7 +277,7 @@
 - [ ] **Paso 7:** `npm run build` termina sin errores. Revisar a mano las 4 páginas y un post y un proyecto, en es y en, en claro y en oscuro.
 - [ ] **Paso 8:** hacer commit con el mensaje `style: blog, proyectos, sobre mí y contacto con el nuevo estilo`.
 
-### Tarea 8: Limpieza y verificación final
+### Task 8: Limpieza y verificación final
 
 **Archivos:**
 - Borrar: los componentes de plantilla que nadie importe.
