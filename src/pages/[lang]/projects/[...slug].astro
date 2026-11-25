@@ -6,7 +6,6 @@ import { defaultLang } from '~/i18n/ui';
 import { isRtl, useTranslations } from '~/i18n/utils';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import BackToTop from '~/components/ui/BackToTop.astro';
-import CTA from '~/components/sections/CTA.astro';
 import ScrollProgress from '~/components/layout/ScrollProgress.astro';
 
 export async function getStaticPaths() {
@@ -101,7 +100,9 @@ const availableLangs = allPosts
  			    <Content />
             </div>
         </div>
-        <CTA variant='boxed' title={t['project.cta.title']} description={t['project.cta.description']} />
+        <p class="mt-20 border-t border-[var(--line)] pt-10 font-display text-2xl tracking-tight">
+          {t['home.contact']} <a href={`/${lang}/contact`} class="text-[var(--accent)] hover:underline">{t['home.contact.link']}</a>
+        </p>
 	</article>
 </Layout>
 <script>
