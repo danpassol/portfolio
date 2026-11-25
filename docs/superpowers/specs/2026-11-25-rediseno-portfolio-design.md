@@ -91,6 +91,23 @@ Dani eligió la 3 después de descartar Unicorn por ser de pago.
 - **Blog:** los últimos 5, en lista de título y fecha.
 - **Stack:** sale de los datos que ya tiene `TechStack.astro`.
 
+### Qué pasa con cada sección actual (decidido por Dani)
+
+| Sección actual | Decisión |
+|---|---|
+| Hero | Se sustituye por la cabecera de noche estrellada |
+| BentoGrid | Se va. Si las capturas `ha-cluster.png` y `grafana-dashboard.png` son reales, pueden reutilizarse dentro de un proyecto |
+| FeaturesList "Por qué confiar en mí" | Se va |
+| TechStack | Se queda: Logo Loop en portada y detalle por categorías en /about |
+| LatestPosts | Se queda, en formato lista |
+| FAQ | Se va. "Remoto o presencial" pasa a una línea en /about o /contact |
+| CTA final | Una sola línea: "¿Buscáis a alguien para sistemas? Hablemos →" |
+| Schemas ProfilePage y SearchAction | Se van. Se añade un schema `Person` |
+| StarField global (Layout) | Se va. La noche queda solo en la cabecera de la portada |
+| Header y Footer | Se rediseñan |
+| CookieConsent | Se queda sin cambios |
+| Nuevo | Quién soy / Qué hago, y proyectos destacados en portada |
+
 ### Cabecera animada (componente nuevo `HeroScene`)
 
 Referencia aprobada: `.superpowers/brainstorm/126925-1795597712/content/cabecera-nocturna-v5.html` (local, fuera del repo). Es una **noche estrellada pintada al estilo Van Gogh**, inspirada en el fondo de pantalla de Dani, y oscura como él.
