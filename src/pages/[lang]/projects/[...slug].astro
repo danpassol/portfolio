@@ -99,10 +99,13 @@ const availableLangs = allPosts
             <div class="prose dark:prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:font-bold prose-headings:text-foreground prose-a:text-primary hover:prose-a:text-primary/80 prose-img:rounded-xl">
  			    <Content />
             </div>
+            <div class="mt-20 border-t border-[var(--line)] pt-10">
+              <p class="font-display text-2xl tracking-tight">
+                {t['project.cta.title']} <a href={`/${lang}/contact`} class="text-[var(--accent)] hover:underline">{t['home.contact.link']}</a>
+              </p>
+              <p class="mt-2 text-muted-foreground">{t['project.cta.description']}</p>
+            </div>
         </div>
-        <p class="mt-20 border-t border-[var(--line)] pt-10 font-display text-2xl tracking-tight">
-          {t['home.contact']} <a href={`/${lang}/contact`} class="text-[var(--accent)] hover:underline">{t['home.contact.link']}</a>
-        </p>
 	</article>
 </Layout>
 <script>
