@@ -3,13 +3,13 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-primary: #4a8fe8;
-  --color-accent: #7c5cfc;
-  --color-electric: #5ba3f5;
+  --color-primary: var(--accent);
+  --color-accent: var(--accent);
+  --color-electric: var(--accent);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: 'DM Sans', system-ui, sans-serif;
-  --font-display: 'Syne', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 }
 
@@ -27,74 +27,20 @@ h1, h2, h3, h4, h5, h6 {
 @import "./pagefind.css";
 @import "./components.css";
 
-/* ── Star field canvas layer ──────────────────────────────── */
-#star-canvas {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.65;
-  transition: opacity 0.3s;
-}
-
-html:not(.dark) #star-canvas {
-  opacity: 0.2;
-}
-
-/* ── Ambient glow layer ───────────────────────────────────── */
-.page-glow {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  transition: opacity 0.3s;
-  background:
-    radial-gradient(ellipse 70% 45% at 50% -5%, rgba(74, 143, 232, 0.1) 0%, transparent 65%),
-    radial-gradient(ellipse 40% 30% at 85% 55%, rgba(124, 92, 252, 0.06) 0%, transparent 55%);
-}
-
-html:not(.dark) .page-glow {
-  opacity: 0.6;
-}
-
 /* ── Scrollbar ────────────────────────────────────────────── */
 ::-webkit-scrollbar { width: 5px; }
 ::-webkit-scrollbar-track { background: var(--background); }
-::-webkit-scrollbar-thumb { background: rgba(74, 143, 232, 0.25); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(74, 143, 232, 0.45); }
+::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted-foreground); }
 
 /* ── Selection ────────────────────────────────────────────── */
 ::selection {
-  background: rgba(74, 143, 232, 0.28);
-  color: #fff;
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
 }
 
 /* ── Utility classes ──────────────────────────────────────── */
 .text-gradient {
-  background: linear-gradient(135deg, #f58c5b 0%, #7c5cfc 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.glow-blue {
-  box-shadow: 0 0 30px rgba(74, 143, 232, 0.2), 0 0 60px rgba(74, 143, 232, 0.07);
-}
-
-.glow-text {
-  text-shadow: 0 0 40px rgba(74, 143, 232, 0.45);
-}
-
-.card-space {
-  background: var(--surface-2);
-  border: 1px solid var(--surface-border);
-  backdrop-filter: blur(12px);
-  transition: border-color 0.25s, box-shadow 0.25s;
-}
-
-.card-space:hover {
-  border-color: var(--surface-border-hover);
-  box-shadow: 0 4px 28px rgba(74, 143, 232, 0.12);
+  color: var(--accent);
 }
 
 .label-tag {
