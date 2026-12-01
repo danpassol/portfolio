@@ -58,7 +58,7 @@ const dir = isRtl(lang) ? 'rtl' : 'ltr';
             "@context": "https://schema.org",
             "@type": "Person",
             "name": "Daniel Pastor Soler",
-            "url": Astro.site,
+            "url": new URL("/es/", Astro.site).toString(),
             "jobTitle": "Sysadmin, DevOps & Security",
             "address": {
                 "@type": "PostalAddress",

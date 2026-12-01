@@ -52,7 +52,7 @@ const availableLangs = allPosts
         <div class="max-w-4xl mx-auto px-6">
             <div class="mb-8">
                  <a 
-                    href={`/${lang}/projects`}
+                    href={`/${lang}/projects/`}
                     class="inline-flex items-center text-sm font-medium text-primary hover:text-primary/80 transition-colors group"
                   >
                     <ArrowLeft className={`w-4 h-4 ${isRtl(lang) ? 'ml-2 rotate-180' : 'mr-2'} group-hover:-translate-x-1 transition-transform`} />
@@ -101,7 +101,7 @@ const availableLangs = allPosts
             </div>
             <div class="mt-20 border-t border-[var(--line)] pt-10">
               <p class="font-display text-2xl tracking-tight">
-                {t['project.cta.title']} <a href={`/${lang}/contact`} class="text-[var(--accent)] hover:underline">{t['home.contact.link']}</a>
+                {t['project.cta.title']} <a href={`/${lang}/contact/`} class="text-[var(--accent)] hover:underline">{t['home.contact.link']}</a>
               </p>
               <p class="mt-2 text-muted-foreground">{t['project.cta.description']}</p>
             </div>

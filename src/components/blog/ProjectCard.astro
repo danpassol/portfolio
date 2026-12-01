@@ -16,7 +16,7 @@ const { title, description, image, tags, slug, unavailable = false } = Astro.pro
 const { lang = defaultLang } = Astro.params;
 const t = useTranslations(lang);
 
-const href = slug.startsWith('/') ? slug : `/${slug}`;
+const href = `${slug.startsWith("/") ? "" : "/"}${slug}/`.replace(/\/+$/, "/");
 // follow the site theme instead of SpotlightCard's fixed palettes
 const spotStyle: any = { '--spotlight-card-surface': 'var(--card)', '--spotlight-card-border': 'var(--line)', '--spotlight-card-shadow': 'none' };
 ---

@@ -88,7 +88,7 @@ const t = useTranslations(lang);
       {Object.values(FOOTER_LINKS).flatMap((section: any) => section.links).map((link: any) => {
         const href = link.localize === false
           ? link.href
-          : `/${lang}${link.href.startsWith('/') ? '' : '/'}${link.href}`.replace(/\/$/, '') || `/${lang}`;
+          : `/${lang}${link.href.startsWith('/') ? '' : '/'}${link.href}`;
         const label = t[`footer.${link.label.toLowerCase()}` as keyof typeof t] || link.label;
         return <a href={href} class="text-muted-foreground hover:text-foreground transition-colors">{label}</a>;
       })}

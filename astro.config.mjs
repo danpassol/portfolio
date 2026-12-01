@@ -81,12 +81,13 @@ function getNoIndexUrls() {
 const noIndexUrls = getNoIndexUrls();
 console.log('Excluding URLs from sitemap:', noIndexUrls);
 
-const DEFAULT_LOCALE = "en";
+const DEFAULT_LOCALE = "es";
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://dpastor.eu',
   output: 'static',
+  trailingSlash: 'always',
   adapter: cloudflare({
     platformProxy: {
       enabled: true,
@@ -103,6 +104,8 @@ export default defineConfig({
           filter: (page) => {
               const url = new URL(page);
               const pathname = url.pathname;
+              // "/" solo redirige a /es/ y las 404 llevan noindex: fuera del sitemap
+              if (pathname === '/' || /\/404\/?$/.test(pathname)) return false;
               return !noIndexUrls.includes(pathname);
           }
       }), 
@@ -122,7 +125,8 @@ export default defineConfig({
   vite: {
     server: {
       watch: {
-        ignored: ['**/.obsidian/**', '**/_bases/**', '**/bases/**', '**/_home/**', '**/home/**', '**/_base/**', '**/base/**']
+        // relativos a src/content: '**/home/**' a secas casaba con /home/dani y el watcher ignoraba todo
+        ignored: ['**/.obsidian/**', ...['_bases', 'bases', '_home', 'home', '_base', 'base'].map(d => `**/src/content/${d}/**`)]
       }
     },
     assetsInclude: ['**/*.base', '**/.obsidian/**', '**/_bases/**'],
