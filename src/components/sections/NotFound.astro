@@ -16,7 +16,7 @@ let i = 0; // letter index across words, for the staggered entrance
 <section id="hero-night" class="not-found relative min-h-dvh overflow-hidden text-[#eef2ff]">
   <NightSky client:only="react">
     <!-- 404 de fondo, entre el cielo y el paisaje: detrás de pueblo y cipreses -->
-    <div class="code pointer-events-none absolute bottom-[14%] right-[6%] m-0 select-none font-display font-medium leading-none tracking-[-.05em] md:bottom-auto md:top-[30%]">404</div>
+    <div class="code pointer-events-none absolute right-[6%] top-[9%] m-0 select-none font-display font-medium leading-none tracking-[-.05em] md:top-[20%]">404</div>
   </NightSky>
   <!-- "se ha hecho demasiado de noche": el cielo de la home, apagado -->
   <div class="dim" aria-hidden="true"></div>
@@ -87,7 +87,7 @@ let i = 0; // letter index across words, for the staggered entrance
     pointer-events: none;
   }
   h1, p { text-shadow: 0 2px 20px rgba(0, 0, 0, .6); }
-  .code { font-size: clamp(7rem, 22vw, 20rem); color: rgba(120, 145, 230, .22); }
+  .code { font-size: clamp(6rem, 22vw, 20rem); color: rgba(120, 145, 230, .22); }
   .dim { position: absolute; inset: 0; z-index: 1; background: rgba(2, 4, 12, .55); pointer-events: none; }
   /* Botones con la paleta nueva; colores fijos porque el cielo es oscuro en ambos temas */
   .btn {
