@@ -1,0 +1,95 @@
+---
+import NightSky from '~/components/islands/night/NightSky';
+import { useTranslations } from '~/i18n/utils';
+
+interface Props {
+  lang: string;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const heading = String(t['404.heading']);
+let i = 0; // letter index across words, for the staggered entrance
+---
+
+<!-- id="hero-night": the header turns transparent over it, as on the home hero -->
+<section id="hero-night" class="not-found relative min-h-dvh overflow-hidden text-[#eef2ff]">
+  <NightSky client:only="react" />
+  <img id="astronaut" src="/astronaut.webp" alt="" aria-hidden="true" width="140" height="140"
+    class="pointer-events-none absolute left-0 top-0 z-[1] w-[140px] select-none opacity-80" />
+  <div class="fade" aria-hidden="true"></div>
+
+  <div class="relative z-10 flex min-h-dvh max-w-3xl flex-col justify-center px-6 pb-40 pt-24 md:px-10">
+    <p class="m-0 font-mono text-sm text-[#b6c3e6]">404</p>
+    <h1 class="mt-3 mb-0 font-display text-[clamp(2.2rem,6vw,4.5rem)] font-medium leading-[1] tracking-[-.04em]">
+      <span class="sr-only">{heading}</span>
+      <span aria-hidden="true">
+        {heading.split(' ').map((word, w) => (
+          <>{w > 0 && ' '}<span class="inline-block whitespace-nowrap">{[...word].map(c => (
+            <span class="ch" style={`animation-delay:${300 + i++ * 35}ms`}>{c}</span>
+          ))}</span></>
+        ))}
+      </span>
+    </h1>
+    <p class="mt-5 mb-0 max-w-xl text-lg text-[#b6c3e6]">{t['404.description']}</p>
+    <nav class="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-lg">
+      <a href={`/${lang}/`} class="text-[var(--accent)] hover:underline">{t['404.backHome']}</a>
+      <a href={`/${lang}/projects/`} class="text-[var(--accent)] hover:underline">{t['404.projects']}</a>
+    </nav>
+  </div>
+</section>
+
+<script>
+  import { driftAt } from '~/components/islands/night/drift';
+
+  const SIZE = 140;
+  const el = document.getElementById('astronaut');
+  const scene = el?.closest('section');
+  if (el && scene) {
+    let w = scene.clientWidth, h = scene.clientHeight;
+    new ResizeObserver(() => { w = scene.clientWidth; h = scene.clientHeight; }).observe(scene);
+    // random start so it isn't always in the same spot
+    const offset = Math.random() * 600;
+    const place = (s: number) => {
+      // only the sky: the lower part is the village and cypresses
+      const p = driftAt(offset + s, w, h * 0.6, SIZE);
+      el.style.transform = `translate(${p.x}px, ${p.y}px) rotate(${p.angle}deg)`;
+    };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) place(0);
+    else {
+      const t0 = performance.now();
+      const loop = (now: number) => { place((now - t0) / 1000); requestAnimationFrame(loop); };
+      requestAnimationFrame(loop);
+    }
+  }
+</script>
+
+<style>
+  /* Same static sky as the home hero: shown before JS, without WebGL, and behind the canvas */
+  .not-found {
+    background:
+      radial-gradient(1px 1px at 20% 30%, #fff8 50%, transparent),
+      radial-gradient(1px 1px at 65% 18%, #fff8 50%, transparent),
+      radial-gradient(1.5px 1.5px at 80% 40%, #fffa 50%, transparent),
+      radial-gradient(1px 1px at 40% 12%, #fff6 50%, transparent),
+      radial-gradient(1px 1px at 52% 46%, #fff6 50%, transparent),
+      radial-gradient(60px 60px at 20% 22%, #f6c94555, transparent),
+      linear-gradient(#030712, #0a1532);
+  }
+  .fade {
+    position: absolute; inset: auto 0 0 0; height: 70px; z-index: 2;
+    background: linear-gradient(transparent, var(--background));
+    pointer-events: none;
+  }
+  h1, p, nav { text-shadow: 0 2px 20px rgba(0, 0, 0, .6); }
+  .ch {
+    display: inline-block; opacity: 0; transform: translateY(14px); filter: blur(4px);
+    animation: up .7s cubic-bezier(.2, .7, .2, 1) forwards;
+  }
+  @keyframes up { to { opacity: 1; transform: none; filter: none; } }
+  .not-found :global(.win) { animation: flick 4s ease-in-out infinite; }
+  @keyframes flick { 50% { opacity: .45; } }
+  @media (prefers-reduced-motion: reduce) {
+    .ch, .not-found :global(.win) { animation: none; opacity: 1; transform: none; filter: none; }
+  }
+</style>

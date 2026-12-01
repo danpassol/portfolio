@@ -1,89 +1,21 @@
 ---
 import Layout from '~/layouts/Layout.astro';
-import { ui, defaultLang, languages } from '~/i18n/ui';
+import NotFound from '~/components/sections/NotFound.astro';
+import { languages, defaultLang } from '~/i18n/ui';
+import { getLangFromUrl, useTranslations } from '~/i18n/utils';
 
-const t = ui[defaultLang] as any;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 ---
 
 <Layout siteTitle={t['404.title']} description={t['404.description']} noindex={true}>
   <script is:inline define:vars={{ languages, defaultLang }}>
-    // Detect if we are in a sub-path that belongs to a language
-    const pathname = window.location.pathname;
-    const pathParts = pathname.split('/').filter(Boolean);
-    const langPrefix = pathParts[0];
-
-    if (Object.keys(languages).includes(langPrefix) && langPrefix !== defaultLang) {
-      // If the current path doesn't already end in /404, redirect to the localized 404
-      if (!pathname.endsWith('/404') && !pathname.endsWith('/404/')) {
-        window.location.href = `/${langPrefix}/404/`;
-      }
+    // Cloudflare serves this page (built in the default language) for any missing URL:
+    // send /en/... to the English 404, without an extra history entry
+    const [prefix] = location.pathname.split('/').filter(Boolean);
+    if (prefix in languages && prefix !== defaultLang && !/\/404\/?$/.test(location.pathname)) {
+      location.replace(`/${prefix}/404/`);
     }
   </script>
-
-  <div class="min-h-[80vh] flex flex-col items-center justify-center text-center relative overflow-hidden">
-      <!-- Background Effect -->
-      <div class="absolute inset-0 z-0 flex items-center justify-center opacity-20 pointer-events-none">
-          <div class="w-150 h-150 bg-red-500/20 rounded-full blur-[120px]"></div>
-      </div>
-
-      <img
-        id="astronaut"
-        src="/astronaut.webp"
-        alt="Astronauta perdido"
-        class="absolute pointer-events-none select-none z-0"
-        style="width: 160px; opacity: 0.55;"
-      />
-
-      <div class="relative z-10 px-6">
-        <h1 class="text-9xl font-display font-bold text-black/10 dark:text-white/10 mb-4 select-none">404</h1>
-        <h2 class="text-4xl md:text-5xl font-display font-bold mb-6">{t['404.heading']}</h2>
-        <p class="text-xl text-muted-foreground max-w-lg mx-auto mb-10">
-            {t['404.description']}
-        </p>
-        
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-            <a 
-              href={`/${defaultLang}/`}
-              class="px-8 py-3 bg-primary text-white font-medium rounded-full hover:bg-primary/90 transition-all hover:scale-105"
-            >
-              {t['404.backHome']}
-            </a>
-            <a 
-              href={`/${defaultLang}/contact/`}
-              class="px-8 py-3 bg-foreground/5 text-foreground font-medium rounded-full hover:bg-foreground/10 transition-all border border-foreground/10 dark:text-white dark:border-white/10 dark:hover:bg-white/10"
-            >
-              {t['404.reportIssue']}
-            </a>
-        </div>
-      </div>
-  </div>
-  <script>
-    const el = document.getElementById('astronaut') as HTMLImageElement;
-    const SIZE = 160;
-
-    let x = Math.random() * (window.innerWidth - SIZE);
-    let y = Math.random() * (window.innerHeight - SIZE);
-    let vx = (Math.random() * 1.02 + 0.004) * (Math.random() < 0.2 ? 1 : -1);
-    let vy = (Math.random() * 1.02 + 0.004) * (Math.random() < 0.2 ? 1 : -1);
-    let angle = 0;
-
-    function tick() {
-      x += vx;
-      y += vy;
-      angle += 0.15;
-
-      if (x <= 0) { x = 0; vx = Math.abs(vx); }
-      if (x >= window.innerWidth - SIZE) { x = window.innerWidth - SIZE; vx = -Math.abs(vx); }
-      if (y <= 0) { y = 0; vy = Math.abs(vy); }
-      if (y >= window.innerHeight - SIZE) { y = window.innerHeight - SIZE; vy = -Math.abs(vy); }
-
-      el.style.left = x + 'px';
-      el.style.top = y + 'px';
-      el.style.transform = `rotate(${angle}deg)`;
-
-      requestAnimationFrame(tick);
-    }
-
-    tick();
-  </script>
+  <NotFound lang={lang} />
 </Layout>
