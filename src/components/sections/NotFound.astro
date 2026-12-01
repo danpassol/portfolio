@@ -45,6 +45,7 @@ let i = 0; // letter index across words, for the staggered entrance
   import { driftAt } from '~/components/islands/night/drift';
 
   const SIZE = 140;
+  const SPEED = 0.3; // muy despacio: ~30% de la deriva base (también el giro)
   const el = document.getElementById('astronaut');
   const scene = el?.closest('section');
   if (el && scene) {
@@ -54,7 +55,7 @@ let i = 0; // letter index across words, for the staggered entrance
     const offset = Math.random() * 600;
     const place = (s: number) => {
       // only the sky: the lower part is the village and cypresses
-      const p = driftAt(offset + s, w, h * 0.6, SIZE);
+      const p = driftAt(offset + s * SPEED, w, h * 0.6, SIZE);
       el.style.transform = `translate(${p.x}px, ${p.y}px) rotate(${p.angle}deg)`;
     };
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) place(0);
