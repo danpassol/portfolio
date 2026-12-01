@@ -18,7 +18,7 @@ const { items } = Astro.props;
       <span class="absolute -left-[5px] top-2 h-[9px] w-[9px] rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
       <span class="font-mono text-xs text-muted-foreground">{item.date}</span>
       <h3 class="mt-1 mb-2 font-display text-xl font-medium tracking-tight">{item.title}</h3>
-      <p class="leading-relaxed text-muted-foreground">{item.description}</p>
+      <p class="text-justify leading-relaxed text-muted-foreground">{item.description}</p>
     </li>
   ))}
 </ol>

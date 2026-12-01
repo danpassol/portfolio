@@ -21,12 +21,12 @@ const otherLang = Object.keys(languages).find(l => l !== lang) || defaultLang;
 const projects = pickLatest(await getCollection('portfolio'), lang, otherLang, 4);
 ---
 
-<Layout>
+<Layout description={String(t['home.meta.description'])}>
   <HeroNight name={t['home.name']} role={t['home.role']} />
 
   <div class="mx-auto max-w-5xl px-6">
     <Reveal>
-      <section class="grid gap-6 border-b border-[var(--line)] py-12 leading-relaxed text-muted-foreground md:grid-cols-2 md:gap-10">
+      <section class="grid gap-6 border-b border-[var(--line)] py-12 text-justify leading-relaxed text-muted-foreground md:grid-cols-2 md:gap-10">
         <p><b class="font-medium text-foreground">{t['home.who.title']}</b> {t['home.who.body']}</p>
         <p><b class="font-medium text-foreground">{t['home.what.title']}</b> {t['home.what.body']}</p>
       </section>
@@ -36,7 +36,7 @@ const projects = pickLatest(await getCollection('portfolio'), lang, otherLang, 4
       <section class="pt-12">
         <div class="mb-4 flex items-baseline justify-between text-sm">
           <h2 class="font-sans text-sm font-medium text-muted-foreground">{t['home.projects']}</h2>
-          <a href={`/${lang}/projects`} class="text-[var(--accent)] hover:underline">{t['home.viewAll']}</a>
+          <a href={`/${lang}/projects/`} class="text-[var(--accent)] hover:underline">{t['home.viewAll']}</a>
         </div>
         <div class={`grid gap-4 ${projects.length === 2 ? 'md:grid-cols-[1.3fr_1fr]' : 'md:grid-cols-2'}`}>
           {projects.map(({ entry, unavailable, lang: pLang, slug }) => (
@@ -61,7 +61,7 @@ const projects = pickLatest(await getCollection('portfolio'), lang, otherLang, 4
     </section>
 
     <p class="py-16 font-display text-2xl tracking-tight md:text-3xl">
-      {t['home.contact']} <a href={`/${lang}/contact`} class="text-[var(--accent)] hover:underline">{t['home.contact.link']}</a>
+      {t['home.contact']} <a href={`/${lang}/contact/`} class="text-[var(--accent)] hover:underline">{t['home.contact.link']}</a>
     </p>
   </div>
 </Layout>

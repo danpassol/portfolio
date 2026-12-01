@@ -6,6 +6,7 @@ import { useTranslations } from '~/i18n/utils';
 
 import Timeline from '~/components/sections/Timeline.astro';
 import TechStack from '~/components/sections/TechStack.astro';
+import Certifications from '~/components/sections/Certifications.astro';
 import Container from '~/components/ui/Container.astro';
 import Heading from '~/components/ui/Heading.astro';
 
@@ -16,25 +17,29 @@ export async function getStaticPaths() {
 const { lang } = Astro.params;
 const t = useTranslations(lang);
 
-const timelineItems = [
-    { date: t['about.timeline.1.date'], title: t['about.timeline.1.title'], description: t['about.timeline.1.desc'] },
-    { date: t['about.timeline.2.date'], title: t['about.timeline.2.title'], description: t['about.timeline.2.desc'] },
-    { date: t['about.timeline.3.date'], title: t['about.timeline.3.title'], description: t['about.timeline.3.desc'] },
-    { date: t['about.timeline.4.date'], title: t['about.timeline.4.title'], description: t['about.timeline.4.desc'] },
-];
+// about.timeline.N.* en los .properties, de 1 en adelante sin huecos
+const timelineItems = [];
+for (let i = 1; `about.timeline.${i}.date` in t; i++) {
+    timelineItems.push({ date: t[`about.timeline.${i}.date`], title: t[`about.timeline.${i}.title`], description: t[`about.timeline.${i}.desc`] });
+}
 ---
 
 <Layout siteTitle={t['about.sitetitle']} description={String(t['about.mission'])}>
 <PageHeader title={t['about.title']} description={t['about.mission']} />
 
-  <section class="max-w-3xl mx-auto px-6 space-y-4 text-lg leading-relaxed text-muted-foreground">
+  <section class="max-w-5xl mx-auto px-6 space-y-4 text-justify text-lg leading-relaxed text-muted-foreground">
     <p>{t['about.story.p1']}</p>
     <p>{t['about.story.p2']}</p>
     <p>{t['about.story.p3']}</p>
     <p class="text-foreground">{t['about.remote']}</p>
   </section>
 
-  <Container class="py-20 max-w-3xl">
+  <section id="certifications" class="max-w-5xl mx-auto px-6 pt-20">
+    <Heading level={2} class="mb-8">{t['certifications.title']}</Heading>
+    <Certifications lang={lang} t={t} />
+  </section>
+
+  <Container class="py-20 max-w-5xl">
     <Heading level={2} class="mb-10">{t['about.timeline.title']}</Heading>
     <Timeline items={timelineItems} />
   </Container>
