@@ -17,13 +17,14 @@ let i = 0; // letter index across words, for the staggered entrance
   <NightSky client:only="react" />
   <!-- "se ha hecho demasiado de noche": el cielo de la home, apagado -->
   <div class="dim" aria-hidden="true"></div>
+  <!-- 404 de fondo: se ve, pero no compite con el titular -->
+  <p class="code pointer-events-none absolute bottom-[14%] right-[6%] z-[1] md:bottom-auto m-0 select-none font-display font-medium leading-none tracking-[-.05em] md:top-[30%]">404</p>
   <img id="astronaut" src="/astronaut.webp" alt="" aria-hidden="true" width="140" height="140"
     class="pointer-events-none absolute left-0 top-0 z-[1] w-[140px] select-none opacity-80" />
   <div class="fade" aria-hidden="true"></div>
 
   <div class="relative z-10 flex min-h-dvh max-w-3xl flex-col justify-center px-6 pb-40 pt-24 md:px-10">
-    <p class="m-0 font-mono text-sm text-[#b6c3e6]">404</p>
-    <h1 class="mt-3 mb-0 font-display text-[clamp(2.2rem,6vw,4.5rem)] font-medium leading-[1] tracking-[-.04em]">
+    <h1 class="m-0 font-display text-[clamp(2.2rem,6vw,4.5rem)] font-medium leading-[1] tracking-[-.04em]">
       <span class="sr-only">{heading}</span>
       <span aria-hidden="true">
         {heading.split(' ').map((word, w) => (
@@ -85,6 +86,7 @@ let i = 0; // letter index across words, for the staggered entrance
     pointer-events: none;
   }
   h1, p { text-shadow: 0 2px 20px rgba(0, 0, 0, .6); }
+  .code { font-size: clamp(7rem, 22vw, 20rem); color: rgba(238, 242, 255, .09); }
   .dim { position: absolute; inset: 0; z-index: 1; background: rgba(2, 4, 12, .55); pointer-events: none; }
   /* Botones con la paleta nueva; colores fijos porque el cielo es oscuro en ambos temas */
   .btn {
