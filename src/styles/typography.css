@@ -201,4 +201,12 @@
   .medium-zoom-image--opened {
     z-index: 9999 !important;
   }
+
+  /* Texto justificado siempre, como en obsidian2pdf (aunque el markdown no lo pida) */
+  .prose :is(p, li, td, blockquote, figcaption, .callout) {
+    text-align: justify;
+  }
+  .prose :is(th, pre, code, h1, h2, h3, h4, h5, h6) {
+    text-align: left;
+  }
 }

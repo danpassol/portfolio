@@ -1,11 +1,11 @@
 ---
 import { siteConfig, NAV_LINKS, ACTION_LINKS, FOOTER_LINKS } from '~/site.config';
 import { Github, Facebook, Linkedin, Youtube } from 'lucide-react';
-import { ui, defaultLang } from '~/i18n/ui';
-import { useTranslations } from '~/i18n/utils';
+import { ui } from '~/i18n/ui';
+import { getLangFromUrl, useTranslations } from '~/i18n/utils';
 
 const today = new Date();
-const { lang = defaultLang } = Astro.params;
+const lang = Astro.params.lang ?? getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
 
@@ -88,7 +88,7 @@ const t = useTranslations(lang);
       {Object.values(FOOTER_LINKS).flatMap((section: any) => section.links).map((link: any) => {
         const href = link.localize === false
           ? link.href
-          : `/${lang}${link.href.startsWith('/') ? '' : '/'}${link.href}`.replace(/\/$/, '') || `/${lang}`;
+          : `/${lang}${link.href.startsWith('/') ? '' : '/'}${link.href}`;
         const label = t[`footer.${link.label.toLowerCase()}` as keyof typeof t] || link.label;
         return <a href={href} class="text-muted-foreground hover:text-foreground transition-colors">{label}</a>;
       })}

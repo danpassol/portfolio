@@ -30,11 +30,11 @@ const posts = pickLatest(allPosts, lang, fallbackLang, count);
   <section class="pt-12">
     <div class="mb-4 flex items-baseline justify-between text-sm">
       <h2 class="font-sans text-sm font-medium text-muted-foreground">{title}</h2>
-      <a href={`/${lang}/blog`} class="text-[var(--accent)] hover:underline">{viewAllText}</a>
+      <a href={`/${lang}/blog/`} class="text-[var(--accent)] hover:underline">{viewAllText}</a>
     </div>
     <ul class="m-0 list-none p-0">
       {posts.map(({ entry: post, unavailable, lang: postLang, slug }) => (
-        <PostRow title={post.data.title} href={`/${postLang}/blog/${slug}`} pubDate={post.data.pubDate} lang={lang} unavailable={unavailable} />
+        <PostRow title={post.data.title} href={`/${postLang}/blog/${slug}/`} pubDate={post.data.pubDate} lang={lang} unavailable={unavailable} />
       ))}
     </ul>
   </section>

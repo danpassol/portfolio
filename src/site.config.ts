@@ -30,25 +30,25 @@ export const siteConfig = {
 
 export const NAV_LINKS = [
   { 
-    href: '/blog', 
+    href: '/blog/', 
     label: 'Blog',
   },
   { 
-    href: '/projects', 
+    href: '/projects/', 
     label: 'Projects',
   },
   { 
-    href: '/about', 
+    href: '/about/', 
     label: 'About',
   },
   {
-    href: '/contact',
+    href: '/contact/',
     label: 'Contact',
   },
 ];
 
 export const ACTION_LINKS = {
-  primary: { label: 'Contact', href: '/contact' },
+  primary: { label: 'Contact', href: '/contact/' },
   social: { 
     linkedin: 'https://linkedin.com/in/danpassol',
     github: 'https://github.com/danpassol',
@@ -59,16 +59,16 @@ export const FOOTER_LINKS = {
   product: {
     title: 'Pages',
     links: [
-      { href: '/blog', label: 'Blog' },
-      { href: '/projects', label: 'Projects' },
-      { href: '/about', label: 'About' },
+      { href: '/blog/', label: 'Blog' },
+      { href: '/projects/', label: 'Projects' },
+      { href: '/about/', label: 'About' },
     ],
   },
   legal: {
     title: 'Legal',
     links: [
-      { href: '/privacy', label: 'Privacy', localize: false },
-      { href: '/terms', label: 'Terms', localize: false }
+      { href: '/privacy/', label: 'Privacy', localize: false },
+      { href: '/terms/', label: 'Terms', localize: false }
     ],
   },
 };

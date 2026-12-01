@@ -36,8 +36,21 @@ const portfolioCollection = defineCollection({
     }),
 });
 
+// Una carpeta por idioma (es/, en/); si falta la traducción se usa la otra
+const certificationsCollection = defineCollection({
+    loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/certifications" }),
+    schema: z.object({
+        title: z.string(),
+        issuer: z.string(),
+        date: z.coerce.date(),
+        badge: z.string(),
+        url: z.string().url().optional(),
+        description: z.string().optional(),
+    }),
+});
 
 export const collections = {
 	'blog': blogCollection,
     'portfolio': portfolioCollection,
+    'certifications': certificationsCollection,
 };

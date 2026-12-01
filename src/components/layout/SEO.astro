@@ -31,7 +31,9 @@ const localeMap: Record<string, string> = {
 const ogLocale = localeMap[lang] ?? 'es_ES';
 
 // hreflang: genera alternate links para los idiomas disponibles
-const supportedLangs = availableLangs ?? ['es', 'en'];
+// Solo en rutas con prefijo de idioma: /privacy y /terms no tienen versión por idioma
+const isLocalized = /^\/(es|en)(\/|$)/.test(Astro.url.pathname);
+const supportedLangs = isLocalized ? (availableLangs ?? ['es', 'en']) : [];
 const hreflangLinks = supportedLangs.map((l) => {
   // Sustituye el segmento de idioma en la URL actual
   const altPath = Astro.url.pathname.replace(/^\/(es|en)/, `/${l}`);
@@ -59,7 +61,7 @@ const hreflangLinks = supportedLangs.map((l) => {
 {hreflangLinks.map(({ lang: l, url }) => (
   <link rel="alternate" hreflang={l} href={url} />
 ))}
-<link rel="alternate" hreflang="x-default" href={new URL(`/es${Astro.url.pathname.replace(/^\/(es|en)/, '')}`, Astro.site).toString()} />
+{isLocalized && <link rel="alternate" hreflang="x-default" href={new URL(`/es${Astro.url.pathname.replace(/^\/(es|en)/, '')}`, Astro.site).toString()} />}
 
 <!-- RSS Feed -->
 <link rel="alternate" type="application/rss+xml" title={siteConfig.name} href={new URL('/rss.xml', Astro.site).toString()} />

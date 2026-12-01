@@ -1,0 +1,130 @@
+---
+import NightSky from '~/components/islands/night/NightSky';
+import { useTranslations } from '~/i18n/utils';
+
+interface Props {
+  lang: string;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const heading = String(t['404.heading']);
+let i = 0; // letter index across words, for the staggered entrance
+---
+
+<!-- id="hero-night": the header turns transparent over it, as on the home hero.
+     min-h-svh, no dvh: dvh cambia al mostrarse/ocultarse la barra del móvil y la escena se redibujaba al hacer scroll -->
+<section id="hero-night" class="not-found relative min-h-svh overflow-hidden text-[#eef2ff]">
+  <NightSky client:only="react">
+    <!-- 404 de fondo, entre el cielo y el paisaje: detrás de pueblo y cipreses -->
+    <div class="code pointer-events-none absolute right-[6%] top-[9%] m-0 select-none font-display font-medium leading-none tracking-[-.05em] md:top-[20%]">404</div>
+  </NightSky>
+  <!-- "se ha hecho demasiado de noche": el cielo de la home, apagado -->
+  <div class="dim" aria-hidden="true"></div>
+  <img id="astronaut" src="/astronaut.webp" alt="" aria-hidden="true" width="140" height="140"
+    class="pointer-events-none absolute left-0 top-0 z-[1] w-[140px] select-none opacity-80" />
+  <div class="fade" aria-hidden="true"></div>
+
+  <div class="relative z-10 flex min-h-svh max-w-3xl flex-col justify-center px-6 pb-40 pt-24 md:px-10">
+    <h1 class="m-0 font-display text-[clamp(2.2rem,6vw,4.5rem)] font-medium leading-[1] tracking-[-.04em]">
+      <span class="sr-only">{heading}</span>
+      <span aria-hidden="true">
+        {heading.split(' ').map((word, w) => (
+          <>{w > 0 && ' '}<span class="inline-block whitespace-nowrap">{[...word].map(c => (
+            <span class="ch" style={`animation-delay:${300 + i++ * 35}ms`}>{c}</span>
+          ))}</span></>
+        ))}
+      </span>
+    </h1>
+    <p class="mt-5 mb-0 max-w-xl text-lg text-[#b6c3e6]">{t['404.description']}</p>
+    <nav class="mt-8 flex flex-wrap gap-3">
+      <a href={`/${lang}/`} class="btn btn-primary">{t['404.backHome']}</a>
+      <a href={`/${lang}/projects/`} class="btn btn-ghost">{t['404.projects']}</a>
+    </nav>
+  </div>
+</section>
+
+<script>
+  import { avoidOffset, driftAt } from '~/components/islands/night/drift';
+
+  const SIZE = 140;
+  const SPEED = 0.3; // muy despacio: ~30% de la deriva base (también el giro)
+  const AVOID_RADIUS = 220; // px alrededor del astronauta en los que nota el ratón
+  const AVOID_MAX = 45; // px que se aparta como mucho: ligero, no exagerado
+  const el = document.getElementById('astronaut');
+  const scene = el?.closest('section');
+  if (el && scene) {
+    let w = scene.clientWidth, h = scene.clientHeight;
+    new ResizeObserver(() => { w = scene.clientWidth; h = scene.clientHeight; }).observe(scene);
+    // random start so it isn't always in the same spot
+    const offset = Math.random() * 600;
+    let mouse: [number, number] | null = null;
+    let ox = 0, oy = 0; // eased avoidance offset
+    const place = (s: number) => {
+      // only the sky: the lower part is the village and cypresses
+      const p = driftAt(offset + s * SPEED, w, h * 0.6, SIZE);
+      const target = mouse ? avoidOffset(p.x + SIZE / 2, p.y + SIZE / 2, mouse[0], mouse[1], AVOID_RADIUS, AVOID_MAX) : { dx: 0, dy: 0 };
+      ox += (target.dx - ox) * 0.06; oy += (target.dy - oy) * 0.06;
+      el.style.transform = `translate(${p.x + ox}px, ${p.y + oy}px) rotate(${p.angle}deg)`;
+    };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) place(0);
+    else {
+      // solo con ratón (PC): en táctil no hay cursor que esquivar
+      if (matchMedia('(pointer: fine)').matches) {
+        scene.addEventListener('pointermove', (e) => {
+          const b = scene.getBoundingClientRect();
+          mouse = [e.clientX - b.left, e.clientY - b.top];
+        });
+        scene.addEventListener('pointerleave', () => { mouse = null; });
+      }
+      const t0 = performance.now();
+      const loop = (now: number) => { place((now - t0) / 1000); requestAnimationFrame(loop); };
+      requestAnimationFrame(loop);
+    }
+  }
+</script>
+
+<style>
+  /* Same static sky as the home hero: shown before JS, without WebGL, and behind the canvas */
+  .not-found {
+    background:
+      radial-gradient(1px 1px at 20% 30%, #fff8 50%, transparent),
+      radial-gradient(1px 1px at 65% 18%, #fff8 50%, transparent),
+      radial-gradient(1.5px 1.5px at 80% 40%, #fffa 50%, transparent),
+      radial-gradient(1px 1px at 40% 12%, #fff6 50%, transparent),
+      radial-gradient(1px 1px at 52% 46%, #fff6 50%, transparent),
+      radial-gradient(60px 60px at 20% 22%, #f6c94555, transparent),
+      linear-gradient(#030712, #0a1532);
+  }
+  .fade {
+    position: absolute; inset: auto 0 0 0; height: 70px; z-index: 2;
+    background: linear-gradient(transparent, var(--background));
+    pointer-events: none;
+  }
+  h1, p { text-shadow: 0 2px 20px rgba(0, 0, 0, .6); }
+  .code { font-size: clamp(6rem, 22vw, 20rem); color: rgba(120, 145, 230, .22); }
+  .dim { position: absolute; inset: 0; z-index: 1; background: rgba(2, 4, 12, .55); pointer-events: none; }
+  /* Botones con la paleta nueva; colores fijos porque el cielo es oscuro en ambos temas */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: .75rem 1.75rem; border-radius: 9999px; font-weight: 500;
+    transition: background-color .2s, border-color .2s, transform .2s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:focus-visible { outline: 2px solid #a08bf7; outline-offset: 3px; }
+  .btn-primary { background: #a08bf7; color: #0b0f1a; }
+  .btn-primary:hover { background: #b4a3f9; }
+  .btn-ghost { border: 1px solid rgba(238, 242, 255, .2); background: rgba(238, 242, 255, .06); color: #eef2ff; backdrop-filter: blur(6px); }
+  .btn-ghost:hover { background: rgba(238, 242, 255, .12); border-color: rgba(238, 242, 255, .35); }
+  .ch {
+    display: inline-block; opacity: 0; transform: translateY(14px); filter: blur(4px);
+    animation: up .7s cubic-bezier(.2, .7, .2, 1) forwards;
+  }
+  @keyframes up { to { opacity: 1; transform: none; filter: none; } }
+  .not-found :global(.win) { animation: flick 4s ease-in-out infinite; }
+  @keyframes flick { 50% { opacity: .45; } }
+  @media (prefers-reduced-motion: reduce) {
+    .btn:hover { transform: none; }
+    .ch, .not-found :global(.win) { animation: none; opacity: 1; transform: none; filter: none; }
+  }
+</style>
