@@ -49,8 +49,19 @@ const certificationsCollection = defineCollection({
     }),
 });
 
+// Privacidad y aviso legal: es/<doc>.md y en/<doc>.md, servidos en /<lang>/<doc>/
+const legalCollection = defineCollection({
+    loader: glob({ pattern: "**/*.md", base: "./src/content/legal" }),
+    schema: z.object({
+        title: z.string(),
+        description: z.string(),
+        updated: z.coerce.date(),
+    }),
+});
+
 export const collections = {
 	'blog': blogCollection,
     'portfolio': portfolioCollection,
     'certifications': certificationsCollection,
+    'legal': legalCollection,
 };

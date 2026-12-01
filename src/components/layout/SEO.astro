@@ -31,7 +31,7 @@ const localeMap: Record<string, string> = {
 const ogLocale = localeMap[lang] ?? 'es_ES';
 
 // hreflang: genera alternate links para los idiomas disponibles
-// Solo en rutas con prefijo de idioma: /privacy y /terms no tienen versión por idioma
+// Solo en rutas con prefijo de idioma (el 404 raíz no tiene versión por idioma)
 const isLocalized = /^\/(es|en)(\/|$)/.test(Astro.url.pathname);
 const supportedLangs = isLocalized ? (availableLangs ?? ['es', 'en']) : [];
 const hreflangLinks = supportedLangs.map((l) => {
