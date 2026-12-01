@@ -15,6 +15,8 @@ let i = 0; // letter index across words, for the staggered entrance
 <!-- id="hero-night": the header turns transparent over it, as on the home hero -->
 <section id="hero-night" class="not-found relative min-h-dvh overflow-hidden text-[#eef2ff]">
   <NightSky client:only="react" />
+  <!-- "se ha hecho demasiado de noche": el cielo de la home, apagado -->
+  <div class="dim" aria-hidden="true"></div>
   <img id="astronaut" src="/astronaut.webp" alt="" aria-hidden="true" width="140" height="140"
     class="pointer-events-none absolute left-0 top-0 z-[1] w-[140px] select-none opacity-80" />
   <div class="fade" aria-hidden="true"></div>
@@ -32,10 +34,9 @@ let i = 0; // letter index across words, for the staggered entrance
       </span>
     </h1>
     <p class="mt-5 mb-0 max-w-xl text-lg text-[#b6c3e6]">{t['404.description']}</p>
-    <!-- accent fijo del tema oscuro: el cielo es oscuro en ambos temas (contraste AA) -->
-    <nav class="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-lg">
-      <a href={`/${lang}/`} class="text-[#a08bf7] hover:underline">{t['404.backHome']}</a>
-      <a href={`/${lang}/projects/`} class="text-[#a08bf7] hover:underline">{t['404.projects']}</a>
+    <nav class="mt-8 flex flex-wrap gap-3">
+      <a href={`/${lang}/`} class="btn btn-primary">{t['404.backHome']}</a>
+      <a href={`/${lang}/projects/`} class="btn btn-ghost">{t['404.projects']}</a>
     </nav>
   </div>
 </section>
@@ -82,7 +83,20 @@ let i = 0; // letter index across words, for the staggered entrance
     background: linear-gradient(transparent, var(--background));
     pointer-events: none;
   }
-  h1, p, nav { text-shadow: 0 2px 20px rgba(0, 0, 0, .6); }
+  h1, p { text-shadow: 0 2px 20px rgba(0, 0, 0, .6); }
+  .dim { position: absolute; inset: 0; z-index: 1; background: rgba(2, 4, 12, .55); pointer-events: none; }
+  /* Botones con la paleta nueva; colores fijos porque el cielo es oscuro en ambos temas */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: .75rem 1.75rem; border-radius: 9999px; font-weight: 500;
+    transition: background-color .2s, border-color .2s, transform .2s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:focus-visible { outline: 2px solid #a08bf7; outline-offset: 3px; }
+  .btn-primary { background: #a08bf7; color: #0b0f1a; }
+  .btn-primary:hover { background: #b4a3f9; }
+  .btn-ghost { border: 1px solid rgba(238, 242, 255, .2); background: rgba(238, 242, 255, .06); color: #eef2ff; backdrop-filter: blur(6px); }
+  .btn-ghost:hover { background: rgba(238, 242, 255, .12); border-color: rgba(238, 242, 255, .35); }
   .ch {
     display: inline-block; opacity: 0; transform: translateY(14px); filter: blur(4px);
     animation: up .7s cubic-bezier(.2, .7, .2, 1) forwards;
@@ -91,6 +105,7 @@ let i = 0; // letter index across words, for the staggered entrance
   .not-found :global(.win) { animation: flick 4s ease-in-out infinite; }
   @keyframes flick { 50% { opacity: .45; } }
   @media (prefers-reduced-motion: reduce) {
+    .btn:hover { transform: none; }
     .ch, .not-found :global(.win) { animation: none; opacity: 1; transform: none; filter: none; }
   }
 </style>
