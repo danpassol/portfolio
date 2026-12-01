@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { buildLandscape } from './landscape';
 import { FRAG, VERT } from './shader';
 
-/** Animated painted night sky + painted skyline. Fills its positioned parent; pointer events are read from that parent. */
-export default function NightSky() {
+/** Animated painted night sky + painted skyline. Fills its positioned parent; pointer events are read from that parent.
+ *  `children` sit between the sky and the skyline (behind the trees). */
+export default function NightSky({ children }: { children?: ReactNode }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const svg = useMemo(() => buildLandscape(7), []);
 
@@ -81,6 +82,7 @@ export default function NightSky() {
   return (
     <div className="absolute inset-0" aria-hidden="true">
       <canvas ref={canvasRef} className="absolute inset-0 block h-full w-full" />
+      {children}
       <svg viewBox="0 0 1000 300" preserveAspectRatio="xMidYMax slice"
         className="night-skyline absolute bottom-0 left-0 h-[62%] w-full"
         dangerouslySetInnerHTML={{ __html: svg }} />
