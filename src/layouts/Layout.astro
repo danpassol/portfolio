@@ -20,11 +20,10 @@ interface Props {
 import { siteConfig, ACTION_LINKS } from '~/site.config';
 
 
-import { defaultLang } from '~/i18n/ui';
-import { isRtl, useTranslations } from '~/i18n/utils';
+import { getLangFromUrl, isRtl, useTranslations } from '~/i18n/utils';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 
-const { lang = defaultLang } = Astro.params;
+const lang = Astro.params.lang ?? getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const brandName = (t as any)['brand.name'] || siteConfig.name;
 

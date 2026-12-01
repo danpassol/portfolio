@@ -1,12 +1,13 @@
 ---
 import { languages } from '../../i18n/ui';
+import { getLangFromUrl } from '../../i18n/utils';
 import { Globe } from 'lucide-react';
 
 interface Props {
     availableLangs?: string[];
 }
 
-const { lang = 'en' } = Astro.params;
+const lang = Astro.params.lang ?? getLangFromUrl(Astro.url);
 const { availableLangs } = Astro.props;
 
 // Filter the languages list to only show available ones if provided

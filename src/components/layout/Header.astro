@@ -7,14 +7,13 @@ import Search from '~/components/islands/Search';
 import LanguagePicker from '~/components/common/LanguagePicker.astro';
 
 import { NAV_LINKS, ACTION_LINKS, siteConfig } from '~/site.config';
-import { defaultLang } from '~/i18n/ui';
-import { useTranslations } from '~/i18n/utils';
+import { getLangFromUrl, useTranslations } from '~/i18n/utils';
 
 interface Props {
   availableLangs?: string[];
 }
 
-const { lang = defaultLang } = Astro.params;
+const lang = Astro.params.lang ?? getLangFromUrl(Astro.url);
 const { availableLangs } = Astro.props;
 const t = useTranslations(lang);
 
