@@ -32,9 +32,10 @@ let i = 0; // letter index across words, for the staggered entrance
       </span>
     </h1>
     <p class="mt-5 mb-0 max-w-xl text-lg text-[#b6c3e6]">{t['404.description']}</p>
+    <!-- accent fijo del tema oscuro: el cielo es oscuro en ambos temas (contraste AA) -->
     <nav class="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-lg">
-      <a href={`/${lang}/`} class="text-[var(--accent)] hover:underline">{t['404.backHome']}</a>
-      <a href={`/${lang}/projects/`} class="text-[var(--accent)] hover:underline">{t['404.projects']}</a>
+      <a href={`/${lang}/`} class="text-[#a08bf7] hover:underline">{t['404.backHome']}</a>
+      <a href={`/${lang}/projects/`} class="text-[#a08bf7] hover:underline">{t['404.projects']}</a>
     </nav>
   </div>
 </section>
