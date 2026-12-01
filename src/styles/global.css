@@ -29,7 +29,17 @@ h1, h2, h3, h4, h5, h6 {
 
 /* ── Scrollbar ────────────────────────────────────────────── */
 ::-webkit-scrollbar { width: 5px; }
-::-webkit-scrollbar-track { background: var(--background); }
+/* Carril transparente: deja ver el fondo de <html>. Junto al hero nocturno ese fondo es el
+   mismo cielo, para que en modo claro no salga una franja clara al lado del hero. */
+::-webkit-scrollbar-track { background: transparent; }
+html { background: var(--background); }
+html:has(.hero-night) { --hero-h: max(420px, min(78vh, 720px)); } /* = altura de HeroNight */
+html:has(.not-found) { --hero-h: 100svh; }
+html:has(#hero-night) {
+  background:
+    linear-gradient(#030712, #0a1532 calc(var(--hero-h) - 70px), var(--background) var(--hero-h)) no-repeat,
+    var(--background);
+}
 ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--muted-foreground); }
 
