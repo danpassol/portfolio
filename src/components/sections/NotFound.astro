@@ -44,10 +44,12 @@ let i = 0; // letter index across words, for the staggered entrance
 </section>
 
 <script>
-  import { driftAt } from '~/components/islands/night/drift';
+  import { avoidOffset, driftAt } from '~/components/islands/night/drift';
 
   const SIZE = 140;
   const SPEED = 0.3; // muy despacio: ~30% de la deriva base (también el giro)
+  const AVOID_RADIUS = 220; // px alrededor del astronauta en los que nota el ratón
+  const AVOID_MAX = 45; // px que se aparta como mucho: ligero, no exagerado
   const el = document.getElementById('astronaut');
   const scene = el?.closest('section');
   if (el && scene) {
@@ -55,13 +57,25 @@ let i = 0; // letter index across words, for the staggered entrance
     new ResizeObserver(() => { w = scene.clientWidth; h = scene.clientHeight; }).observe(scene);
     // random start so it isn't always in the same spot
     const offset = Math.random() * 600;
+    let mouse: [number, number] | null = null;
+    let ox = 0, oy = 0; // eased avoidance offset
     const place = (s: number) => {
       // only the sky: the lower part is the village and cypresses
       const p = driftAt(offset + s * SPEED, w, h * 0.6, SIZE);
-      el.style.transform = `translate(${p.x}px, ${p.y}px) rotate(${p.angle}deg)`;
+      const target = mouse ? avoidOffset(p.x + SIZE / 2, p.y + SIZE / 2, mouse[0], mouse[1], AVOID_RADIUS, AVOID_MAX) : { dx: 0, dy: 0 };
+      ox += (target.dx - ox) * 0.06; oy += (target.dy - oy) * 0.06;
+      el.style.transform = `translate(${p.x + ox}px, ${p.y + oy}px) rotate(${p.angle}deg)`;
     };
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) place(0);
     else {
+      // solo con ratón (PC): en táctil no hay cursor que esquivar
+      if (matchMedia('(pointer: fine)').matches) {
+        scene.addEventListener('pointermove', (e) => {
+          const b = scene.getBoundingClientRect();
+          mouse = [e.clientX - b.left, e.clientY - b.top];
+        });
+        scene.addEventListener('pointerleave', () => { mouse = null; });
+      }
       const t0 = performance.now();
       const loop = (now: number) => { place((now - t0) / 1000); requestAnimationFrame(loop); };
       requestAnimationFrame(loop);

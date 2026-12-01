@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { driftAt } from './drift.ts';
+import { avoidOffset, driftAt } from './drift.ts';
 
 const SIZE = 140;
 
@@ -29,4 +29,26 @@ test('escena menor que el astronauta', () => {
   assert.equal(p.x, 0);
   assert.equal(p.y, 0);
   assert.ok(Number.isFinite(p.angle));
+});
+
+test('lejos del ratón no se aparta', () => {
+  assert.deepEqual(avoidOffset(100, 100, 600, 600, 220, 50), { dx: 0, dy: 0 });
+});
+
+test('cerca del ratón se aparta en sentido contrario', () => {
+  const { dx, dy } = avoidOffset(200, 200, 150, 200, 220, 50); // ratón a su izquierda
+  assert.ok(dx > 0, `dx=${dx}`);
+  assert.ok(Math.abs(dy) < 1e-9, `dy=${dy}`);
+});
+
+test('nunca se aparta más del máximo', () => {
+  for (let d = 0; d <= 220; d += 5) {
+    const { dx, dy } = avoidOffset(300, 300, 300 - d, 300, 220, 50);
+    assert.ok(Math.hypot(dx, dy) <= 50 + 1e-9, `d=${d}`);
+  }
+});
+
+test('ratón justo encima: resultado finito', () => {
+  const { dx, dy } = avoidOffset(300, 300, 300, 300, 220, 50);
+  assert.ok(Number.isFinite(dx) && Number.isFinite(dy));
 });
