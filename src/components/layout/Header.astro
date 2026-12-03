@@ -146,4 +146,14 @@ const primaryHref = ACTION_LINKS.primary.href.startsWith('/docs')
   }
   watchHero();
   document.addEventListener('astro:page-load', watchHero);
+
+  // Scrollbar track stays dark beside the hero (see ::-webkit-scrollbar-track in global.css).
+  function syncTrack() {
+    const bottom = document.getElementById('hero-night')?.getBoundingClientRect().bottom ?? 0;
+    document.documentElement.style.setProperty('--hero-bottom', `${Math.max(0, bottom)}px`);
+  }
+  syncTrack();
+  addEventListener('scroll', syncTrack, { passive: true });
+  addEventListener('resize', syncTrack);
+  document.addEventListener('astro:page-load', syncTrack);
 </script>

@@ -22,26 +22,20 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
 }
 
+/* ── Scrollbar ────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+/* El carril no deja ver el degradado de <html>, solo su color: se pinta oscuro hasta el borde
+   inferior del hero (--hero-bottom, lo actualiza Header.astro al hacer scroll). */
+::-webkit-scrollbar-track {
+  background: linear-gradient(#0a1532 calc(var(--hero-bottom, 0px) - 70px), var(--background) var(--hero-bottom, 0px));
+}
+::-webkit-scrollbar-thumb { background: #7759F1; border-radius: 3px; } /* primario fijo: --accent cambia con el modo */
+
 @import "./theme.css";
 @import "./typography.css";
 @import "./pagefind.css";
 @import "./components.css";
 
-/* ── Scrollbar ────────────────────────────────────────────── */
-::-webkit-scrollbar { width: 5px; }
-/* Carril transparente: deja ver el fondo de <html>. Junto al hero nocturno ese fondo es el
-   mismo cielo, para que en modo claro no salga una franja clara al lado del hero. */
-::-webkit-scrollbar-track { background: transparent; }
-html { background: var(--background); }
-html:has(.hero-night) { --hero-h: max(420px, min(78vh, 720px)); } /* = altura de HeroNight */
-html:has(.not-found) { --hero-h: 100svh; }
-html:has(#hero-night) {
-  background:
-    linear-gradient(#030712, #0a1532 calc(var(--hero-h) - 70px), var(--background) var(--hero-h)) no-repeat,
-    var(--background);
-}
-::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: var(--muted-foreground); }
 
 /* ── Selection ────────────────────────────────────────────── */
 ::selection {
